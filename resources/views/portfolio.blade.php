@@ -17,14 +17,14 @@
         defaultInterest: {{ Js::from($company['enquiry_interests'][0]) }}
     })"
 >
-    {{-- Branded TriEdge Logo Preloader (Shows immediately on page load) --}}
+    {{-- Minimal Logo-Only TriEdge Preloader --}}
     <div
         x-show="pageLoading"
         x-transition:leave="transition ease-out duration-500"
         x-transition:leave-start="opacity-100 scale-100"
         x-transition:leave-end="opacity-0 scale-105"
-        class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white"
-        aria-label="Loading TriEdge Ventures"
+        class="fixed inset-0 z-[100] flex items-center justify-center bg-white"
+        aria-label="Loading"
     >
         <div class="relative flex h-28 w-28 items-center justify-center">
             <svg class="loader-ring absolute inset-0 h-full w-full" viewBox="0 0 100 100" fill="none">
@@ -37,15 +37,6 @@
                 alt="TriEdge Ventures Logo"
                 class="loader-logo-pulse h-14 w-auto object-contain"
             >
-        </div>
-
-        <div class="mt-5 text-center">
-            <div class="font-display text-base font-bold tracking-tight text-slate-950">TriEdge Ventures Ltd.</div>
-            <div class="mt-0.5 text-[11px] font-medium tracking-wide text-slate-400">Built to Perform. Built to Scale.</div>
-        </div>
-
-        <div class="mt-5 h-[2px] w-40 overflow-hidden rounded-full bg-slate-100">
-            <div class="loader-progress-bar h-full w-full bg-gradient-to-r from-[#0f2942] via-amber-500 to-amber-600"></div>
         </div>
     </div>
 
@@ -104,8 +95,8 @@
         </div>
     </header>
 
-    {{-- Full-Bleed Vivid 3D Architectural Solar Banner Hero (Zero empty top sky gap on mobile!) --}}
-    <section id="hero" class="relative w-full overflow-hidden bg-slate-100 sm:h-[86vh] sm:min-h-[600px]">
+    {{-- Full-Bleed Vivid 3D Architectural Solar Banner Hero (Clean, unobstructed bottom!) --}}
+    <section id="hero" class="relative w-full overflow-hidden bg-slate-100 sm:h-[82vh] sm:min-h-[560px]">
         <img
             data-hero-parallax
             src="{{ asset('images/solar/hero-solar-plant.jpg') }}"
@@ -113,8 +104,8 @@
             class="absolute inset-0 h-full w-full object-cover object-[62%_78%] contrast-[1.06] saturate-[1.1] sm:object-center"
         >
 
-        <div class="relative z-10 mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 pt-5 pb-6 sm:h-full sm:px-6 sm:py-10 lg:px-8">
-            <div class="transparent-banner-panel w-full max-w-lg rounded-[24px] p-5 sm:my-auto sm:rounded-[28px] sm:p-8">
+        <div class="relative z-10 mx-auto flex max-w-7xl flex-col justify-center px-4 py-10 sm:h-full sm:px-6 lg:px-8">
+            <div class="transparent-banner-panel w-full max-w-lg rounded-[24px] p-5 sm:rounded-[28px] sm:p-8">
                 <p data-hero-stagger class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-700 sm:text-[11px]">
                     SREDA &amp; BREB Approved • Dhaka
                 </p>
@@ -136,15 +127,62 @@
                     </a>
                 </div>
             </div>
+        </div>
+    </section>
 
-            {{-- Solid High-Contrast Partner Bar (Readable over 3D image on mobile & desktop) --}}
-            <div data-hero-stagger class="grid grid-cols-2 gap-3 rounded-2xl border border-slate-200/90 bg-white/96 px-4 py-3.5 shadow-lg backdrop-blur-md sm:gap-4 sm:px-6 sm:py-4 md:grid-cols-4">
-                @foreach($company['partners'] as $partner)
-                    <div>
-                        <div class="font-display text-xs font-bold text-slate-950 sm:text-sm">{{ $partner['name'] }}</div>
-                        <div class="text-[10px] font-medium text-slate-500 sm:text-[11px]">{{ $partner['role'] }}</div>
+    {{-- Infinite Scrolling Partner Logo Marquee Strip --}}
+    <section aria-label="Strategic Partners and Approvals" class="border-y border-slate-100 bg-white py-5 sm:py-6">
+        <div class="marquee-wrapper mx-auto max-w-7xl overflow-hidden">
+            <div class="marquee-track items-center gap-10 sm:gap-16">
+                @for($loopCopy = 0; $loopCopy < 2; $loopCopy++)
+                    <div class="flex shrink-0 items-center gap-10 pr-10 sm:gap-16 sm:pr-16">
+                        {{-- LONGi --}}
+                        <div class="flex items-center gap-2.5 opacity-80 transition hover:opacity-100">
+                            <svg class="h-6 w-6 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <circle cx="12" cy="12" r="5" />
+                                <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" stroke-linecap="round" />
+                            </svg>
+                            <span class="font-display text-xl font-bold tracking-tight text-slate-900">LONG<span class="text-red-600">i</span></span>
+                        </div>
+
+                        {{-- Haier Energy --}}
+                        <div class="flex items-center gap-2 opacity-80 transition hover:opacity-100">
+                            <span class="font-display text-xl font-extrabold tracking-tight text-[#005aaa]">Haier</span>
+                            <span class="rounded bg-[#005aaa]/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#005aaa]">Energy</span>
+                        </div>
+
+                        {{-- HiTHIUM --}}
+                        <div class="flex items-center gap-2 opacity-80 transition hover:opacity-100">
+                            <svg class="h-5 w-5 text-emerald-600" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/>
+                            </svg>
+                            <span class="font-display text-lg font-extrabold tracking-wider text-slate-900">HiTHIUM</span>
+                        </div>
+
+                        {{-- Vestwoods --}}
+                        <div class="flex items-center gap-2 opacity-80 transition hover:opacity-100">
+                            <span class="h-2.5 w-2.5 rounded-sm bg-emerald-600"></span>
+                            <span class="font-display text-lg font-bold tracking-wide text-slate-800">VESTWOODS</span>
+                        </div>
+
+                        {{-- SREDA --}}
+                        <div class="flex items-center gap-2 opacity-80 transition hover:opacity-100">
+                            <svg class="h-5 w-5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M12 22c4-4 8-7.5 8-12a8 8 0 10-16 0c0 4.5 4 8 8 12z" />
+                                <circle cx="12" cy="10" r="2.5" fill="currentColor" />
+                            </svg>
+                            <span class="font-display text-lg font-bold tracking-wider text-slate-900">SREDA</span>
+                        </div>
+
+                        {{-- BREB --}}
+                        <div class="flex items-center gap-2 opacity-80 transition hover:opacity-100">
+                            <svg class="h-5 w-5 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M12 2L4 6v6c0 5.5 3.4 9.8 8 11 4.6-1.2 8-5.5 8-11V6l-8-4z" />
+                            </svg>
+                            <span class="font-display text-lg font-bold tracking-wider text-slate-900">BREB</span>
+                        </div>
                     </div>
-                @endforeach
+                @endfor
             </div>
         </div>
     </section>
