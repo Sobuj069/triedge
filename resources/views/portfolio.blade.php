@@ -264,21 +264,53 @@
                 </div>
             </div>
 
-            {{-- Banner 3: Grand Full-Scale Solar Farm + Six Industrial Pillars --}}
-            <div data-reveal class="group relative flex min-h-[480px] flex-col justify-end overflow-hidden rounded-[22px] border border-slate-200 shadow-sm sm:min-h-[580px] sm:rounded-[28px]">
-                <img src="{{ asset('images/solar/banner-solar-farm.jpg') }}" alt="Utility-Scale Solar Power Array" class="absolute inset-0 h-full w-full object-cover object-center contrast-[1.05] saturate-[1.08] transition duration-700 group-hover:scale-[1.03]">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/50 to-transparent"></div>
-                <div class="relative z-10 p-6 sm:p-10">
-                    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-400">Integrated Platform</span>
-                    <h2 data-text-animate class="mt-1.5 font-display text-2xl font-bold text-white sm:text-4xl">Six Industrial Pillars</h2>
-                    <div class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-                        @foreach($businessPillars as $pillar)
-                            <div class="flex items-center gap-3 rounded-xl border border-white/20 bg-slate-950/45 px-4 py-3 backdrop-blur-md transition hover:border-amber-400/50 hover:bg-slate-950/65">
-                                <span class="font-mono text-xs font-bold text-amber-400">{{ $pillar['number'] }}</span>
-                                <span class="text-xs font-semibold text-white sm:text-sm">{{ $pillar['title'] }}</span>
-                            </div>
-                        @endforeach
+            {{-- Banner 3: Editorial Full-Scale Solar Photo + Clean White Swiss Architectural Index --}}
+            <div data-reveal class="overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-sm sm:rounded-[28px]">
+                {{-- Pure Uncluttered Solar Farm Photograph --}}
+                <div class="group relative h-[280px] w-full overflow-hidden sm:h-[420px]">
+                    <img
+                        src="{{ asset('images/solar/banner-solar-farm.jpg') }}"
+                        alt="Utility-Scale Solar Power Array"
+                        class="h-full w-full object-cover object-center contrast-[1.04] saturate-[1.06] transition duration-700 group-hover:scale-[1.03]"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent"></div>
+                    <div class="absolute inset-x-0 bottom-0 p-6 sm:p-10">
+                        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300">Integrated Platform</span>
+                        <h2 data-text-animate class="mt-1 font-display text-2xl font-bold text-white sm:text-4xl">Six Industrial Pillars</h2>
                     </div>
+                </div>
+
+                {{-- Crisp Pure-White Editorial Hairline Grid (No floating AI glass boxes) --}}
+                <div class="grid divide-y divide-slate-200 bg-white sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-3">
+                    @php
+                        $shortNotes = [
+                            '01' => 'Crude, refined petroleum & LNG/LPG',
+                            '02' => 'Utility solar, C&I rooftops & BESS',
+                            '03' => 'Industrial zones & logistics hubs',
+                            '04' => 'Turnkey engineering, grid tie & O&M',
+                            '05' => 'Global OEM sourcing & freight',
+                            '06' => 'Joint ventures & strategic alliances',
+                        ];
+                    @endphp
+                    @foreach($businessPillars as $idx => $pillar)
+                        <a
+                            href="#contact"
+                            class="group/item flex items-start justify-between gap-4 border-slate-200 p-6 transition-colors hover:bg-slate-50/90 sm:border-b sm:border-r sm:p-7"
+                        >
+                            <div>
+                                <div class="font-mono text-xs font-semibold text-slate-400 transition-colors group-hover/item:text-amber-700">
+                                    {{ $pillar['number'] }}
+                                </div>
+                                <h3 class="mt-2 font-display text-base font-bold text-slate-950">
+                                    {{ $pillar['title'] }}
+                                </h3>
+                                <p class="mt-1 text-xs text-slate-500">
+                                    {{ $shortNotes[$pillar['number']] ?? $pillar['tag'] }}
+                                </p>
+                            </div>
+                            <span class="mt-1 text-sm text-slate-300 transition-all group-hover/item:translate-x-1 group-hover/item:text-slate-900">→</span>
+                        </a>
+                    @endforeach
                 </div>
             </div>
         </div>
