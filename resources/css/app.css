@@ -102,6 +102,48 @@
     will-change: transform, opacity;
 }
 
+@keyframes loaderSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes loaderPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.07);
+        opacity: 0.92;
+    }
+}
+
+@keyframes loaderBarFill {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.loader-ring {
+    animation: loaderSpin 1.35s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.loader-logo-pulse {
+    animation: loaderPulse 1.4s ease-in-out infinite;
+}
+
+.loader-progress-bar {
+    transform-origin: left center;
+    animation: loaderBarFill 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .no-scrollbar::-webkit-scrollbar {
     display: none;
 }

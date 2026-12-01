@@ -15,6 +15,7 @@ document.addEventListener('alpine:init', () => {
         activeProductModal: null,
         mobileNavOpen: false,
         activeLeaderModal: null,
+        pageLoading: true,
         selectedScale: '100–500 kW',
         scaleOptions: ['< 100 kW', '100–500 kW', '500 kW – 2 MW', '2 MW+ Utility'],
         interestChips: [
@@ -49,6 +50,21 @@ document.addEventListener('alpine:init', () => {
         submitErrors: {},
 
         init() {
+            const dismissLoader = () => {
+                setTimeout(() => {
+                    this.pageLoading = false;
+                }, 950);
+            };
+
+            if (document.readyState === 'complete') {
+                dismissLoader();
+            } else {
+                window.addEventListener('load', dismissLoader, { once: true });
+                setTimeout(() => {
+                    this.pageLoading = false;
+                }, 1800);
+            }
+
             this.startTypingLoop();
 
             this.$nextTick(() => {

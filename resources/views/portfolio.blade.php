@@ -17,6 +17,38 @@
         defaultInterest: {{ Js::from($company['enquiry_interests'][0]) }}
     })"
 >
+    {{-- Branded TriEdge Logo Preloader (Shows immediately on page load) --}}
+    <div
+        x-show="pageLoading"
+        x-transition:leave="transition ease-out duration-500"
+        x-transition:leave-start="opacity-100 scale-100"
+        x-transition:leave-end="opacity-0 scale-105"
+        class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white"
+        aria-label="Loading TriEdge Ventures"
+    >
+        <div class="relative flex h-28 w-28 items-center justify-center">
+            <svg class="loader-ring absolute inset-0 h-full w-full" viewBox="0 0 100 100" fill="none">
+                <circle cx="50" cy="50" r="45" stroke="#e2e8f0" stroke-width="2.5" />
+                <path d="M50 5 A45 45 0 0 1 95 50" stroke="#0f2942" stroke-width="3" stroke-linecap="round" />
+                <path d="M95 50 A45 45 0 0 1 65 92.5" stroke="#d97706" stroke-width="3" stroke-linecap="round" />
+            </svg>
+            <img
+                src="{{ asset('images/logo.png') }}"
+                alt="TriEdge Ventures Logo"
+                class="loader-logo-pulse h-14 w-auto object-contain"
+            >
+        </div>
+
+        <div class="mt-5 text-center">
+            <div class="font-display text-base font-bold tracking-tight text-slate-950">TriEdge Ventures Ltd.</div>
+            <div class="mt-0.5 text-[11px] font-medium tracking-wide text-slate-400">Built to Perform. Built to Scale.</div>
+        </div>
+
+        <div class="mt-5 h-[2px] w-40 overflow-hidden rounded-full bg-slate-100">
+            <div class="loader-progress-bar h-full w-full bg-gradient-to-r from-[#0f2942] via-amber-500 to-amber-600"></div>
+        </div>
+    </div>
+
     {{-- Motion Scroll Progress Hairline --}}
     <div data-motion-progress class="fixed left-0 top-0 z-50 h-[2.5px] w-full origin-left scale-x-0 bg-amber-600"></div>
 
@@ -72,17 +104,17 @@
         </div>
     </header>
 
-    {{-- Full-Bleed Vivid 3D Architectural Solar Banner Hero --}}
-    <section id="hero" class="relative min-h-[640px] w-full overflow-hidden bg-slate-100 sm:h-[86vh] sm:min-h-[600px]">
+    {{-- Full-Bleed Vivid 3D Architectural Solar Banner Hero (Zero empty top sky gap on mobile!) --}}
+    <section id="hero" class="relative w-full overflow-hidden bg-slate-100 sm:h-[86vh] sm:min-h-[600px]">
         <img
             data-hero-parallax
             src="{{ asset('images/solar/hero-solar-plant.jpg') }}"
             alt="TriEdge Ventures 3D Industrial Solar Plant and BESS"
-            class="absolute inset-0 h-full w-full object-cover object-center contrast-[1.06] saturate-[1.1]"
+            class="absolute inset-0 h-full w-full object-cover object-[62%_78%] contrast-[1.06] saturate-[1.1] sm:object-center"
         >
 
-        <div class="relative z-10 mx-auto flex min-h-[640px] max-w-7xl flex-col justify-between gap-6 px-4 py-8 sm:h-full sm:min-h-0 sm:px-6 sm:py-10 lg:px-8">
-            <div class="transparent-banner-panel my-auto w-full max-w-lg rounded-[24px] p-5 sm:rounded-[28px] sm:p-8">
+        <div class="relative z-10 mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 pt-5 pb-6 sm:h-full sm:px-6 sm:py-10 lg:px-8">
+            <div class="transparent-banner-panel w-full max-w-lg rounded-[24px] p-5 sm:my-auto sm:rounded-[28px] sm:p-8">
                 <p data-hero-stagger class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-700 sm:text-[11px]">
                     SREDA &amp; BREB Approved • Dhaka
                 </p>
