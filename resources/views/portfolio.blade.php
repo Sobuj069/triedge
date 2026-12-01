@@ -316,18 +316,18 @@
         </div>
     </section>
 
-    {{-- Pure, Clean, Animated Real 3D Solar Plant Model --}}
+    {{-- Pure, Clean, Animated Real 3D Solar Plant & Centrifugal Irrigation Model --}}
     <section id="solar-twin" class="bg-white py-14 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div data-reveal class="flex flex-wrap items-end justify-between gap-2">
                 <div>
                     <p class="text-xs font-bold uppercase tracking-[0.18em] text-amber-700">Interactive 3D Model</p>
-                    <h2 data-text-animate class="mt-1 font-display text-2xl font-bold text-slate-950 sm:text-4xl">3D Solar Plant</h2>
+                    <h2 data-text-animate class="mt-1 font-display text-2xl font-bold text-slate-950 sm:text-4xl">Solar Plant &amp; Centrifugal Irrigation</h2>
                 </div>
                 <span class="text-xs font-medium text-slate-400">Drag to rotate 360°</span>
             </div>
 
-            <div data-reveal class="mt-2 h-[340px] w-full cursor-grab active:cursor-grabbing sm:mt-4 sm:h-[560px]">
+            <div data-reveal class="mt-2 h-[360px] w-full cursor-grab active:cursor-grabbing sm:mt-4 sm:h-[580px]">
                 <div x-ref="solarCanvas" class="h-full w-full"></div>
             </div>
         </div>

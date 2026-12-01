@@ -60,7 +60,7 @@
     "src": "_space-grotesk-700-normal-RjhwGPKo.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app--6C4aBEf.css",
+    "file": "assets/app-BhsysEEb.css",
     "name": "app",
     "names": [
       "app.css"
@@ -69,7 +69,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-eB8EAxnS.js",
+    "file": "assets/app-Bvh0R5cu.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
