@@ -450,18 +450,36 @@
                             </div>
                         </div>
 
-                        <div class="mt-5 flex items-center gap-2.5 pt-2">
-                            <a href="{{ $company['facebook'] }}" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook" class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-[#1877F2] hover:bg-[#1877F2] hover:text-white">
-                                <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.75 8.43-4.91 8.43-9.93z"/></svg>
+                        <div class="mt-5 flex items-center gap-3 pt-2">
+                            {{-- Official Full-Color Facebook Icon --}}
+                            <a href="{{ $company['facebook'] }}" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook" class="flex h-10 w-10 items-center justify-center rounded-full shadow-sm transition duration-200 hover:-translate-y-0.5 hover:scale-105 hover:shadow-md">
+                                <svg class="h-10 w-10" viewBox="0 0 48 48" fill="none">
+                                    <circle cx="24" cy="24" r="24" fill="#1877F2"/>
+                                    <path d="M32.4 30.2L33.5 23H26.6V18.3C26.6 16.3 27.6 14.4 30.7 14.4H33.9V8.3C33.9 8.3 31 7.8 28.2 7.8C22.4 7.8 18.6 11.3 18.6 17.7V23H12.3V30.2H18.6V47.4C19.9 47.6 21.2 47.7 22.6 47.7C24 47.7 25.3 47.6 26.6 47.4V30.2H32.4Z" fill="#FFFFFF"/>
+                                </svg>
                             </a>
-                            <a href="{{ $company['linkedin_md'] }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-[#0A66C2] hover:bg-[#0A66C2] hover:text-white">
-                                <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                            {{-- Official Full-Color LinkedIn Icon --}}
+                            <a href="{{ $company['linkedin_md'] }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" class="flex h-10 w-10 items-center justify-center rounded-full shadow-sm transition duration-200 hover:-translate-y-0.5 hover:scale-105 hover:shadow-md">
+                                <svg class="h-10 w-10" viewBox="0 0 48 48" fill="none">
+                                    <circle cx="24" cy="24" r="24" fill="#0A66C2"/>
+                                    <path d="M16.4 19.6H12.3V33.6H16.4V19.6ZM14.35 12.8C13.02 12.8 11.95 13.88 11.95 15.2C11.95 16.52 13.02 17.6 14.35 17.6C15.68 17.6 16.75 16.52 16.75 15.2C16.75 13.88 15.68 12.8 14.35 12.8ZM35.6 25.6C35.6 21.3 33.3 19.2 29.9 19.2C27.5 19.2 26.1 20.5 25.5 21.5V19.6H21.5C21.55 20.8 21.5 33.6 21.5 33.6H25.5V25.9C25.5 25.47 25.54 25.05 25.67 24.75C26.02 23.9 26.82 23.02 28.18 23.02C29.95 23.02 30.72 24.37 30.72 26.35V33.6H35.6V25.6Z" fill="#FFFFFF"/>
+                                </svg>
                             </a>
-                            <a href="https://wa.me/8801755521596" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-[#25D366] hover:bg-[#25D366] hover:text-white">
-                                <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 13.98c-.24.68-1.42 1.31-1.96 1.39-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+                            {{-- Official Full-Color WhatsApp Icon --}}
+                            <a href="https://wa.me/8801755521596" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" class="flex h-10 w-10 items-center justify-center rounded-full shadow-sm transition duration-200 hover:-translate-y-0.5 hover:scale-105 hover:shadow-md">
+                                <svg class="h-10 w-10" viewBox="0 0 48 48" fill="none">
+                                    <circle cx="24" cy="24" r="24" fill="#25D366"/>
+                                    <path d="M24.06 11.5C17.24 11.5 11.68 17.06 11.68 23.88C11.68 26.06 12.25 28.19 13.33 30.06L11.58 36.45L18.14 34.73C19.95 35.72 21.99 36.24 24.06 36.24C30.88 36.24 36.44 30.68 36.44 23.86C36.44 20.55 35.15 17.44 32.81 15.11C30.48 12.78 27.37 11.5 24.06 11.5ZM31.32 28.97C31.02 29.82 29.55 30.61 28.87 30.71C28.25 30.81 27.45 30.85 26.57 30.57C26.03 30.4 25.35 30.17 24.46 29.78C20.75 28.18 18.32 24.42 18.13 24.17C17.95 23.92 16.62 22.16 16.62 20.34C16.62 18.51 17.58 17.61 17.92 17.24C18.26 16.86 18.67 16.77 18.92 16.77C19.17 16.77 19.42 16.77 19.63 16.78C19.86 16.79 20.17 16.69 20.47 17.42C20.78 18.17 21.52 19.99 21.62 20.18C21.71 20.37 21.77 20.58 21.65 20.83C21.52 21.08 21.46 21.23 21.27 21.46C21.08 21.67 20.88 21.95 20.71 22.11C20.52 22.3 20.33 22.5 20.55 22.87C20.76 23.25 21.51 24.46 22.61 25.44C24.02 26.7 25.22 27.09 25.6 27.28C25.97 27.46 26.19 27.43 26.41 27.19C26.62 26.94 27.34 26.1 27.59 25.73C27.84 25.35 28.09 25.42 28.43 25.54C28.77 25.67 30.6 26.57 30.98 26.75C31.35 26.94 31.6 27.03 31.69 27.19C31.78 27.34 31.78 28.12 31.32 28.97Z" fill="#FFFFFF"/>
+                                </svg>
                             </a>
-                            <a href="{{ $company['website'] }}" target="_blank" rel="noopener" aria-label="Official Website" title="Official Website" class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-slate-950 hover:bg-slate-950 hover:text-white">
-                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            {{-- Colorful Official Website Icon --}}
+                            <a href="{{ $company['website'] }}" target="_blank" rel="noopener" aria-label="Official Website" title="Official Website" class="flex h-10 w-10 items-center justify-center rounded-full shadow-sm transition duration-200 hover:-translate-y-0.5 hover:scale-105 hover:shadow-md">
+                                <svg class="h-10 w-10" viewBox="0 0 48 48" fill="none">
+                                    <circle cx="24" cy="24" r="24" fill="url(#webGradContact)"/>
+                                    <defs><linearGradient id="webGradContact" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#0284C7"/><stop offset="1" stop-color="#0F2942"/></linearGradient></defs>
+                                    <circle cx="24" cy="24" r="11" stroke="#FFFFFF" stroke-width="2.2"/>
+                                    <path d="M13 24H35M24 13C26.9 16 28.5 19.9 28.5 24C28.5 28.1 26.9 32 24 35C21.1 32 19.5 28.1 19.5 24C19.5 19.9 21.1 16 24 13Z" stroke="#FFFFFF" stroke-width="2.2"/>
+                                </svg>
                             </a>
                         </div>
                     </div>
@@ -632,21 +650,45 @@
                         <span class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-800">5.0★ Uttara HQ</span>
                     </div>
 
-                    <div class="mt-6 flex items-center gap-2.5">
-                        <a href="{{ $company['facebook'] }}" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook" class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-2xs transition hover:-translate-y-0.5 hover:border-[#1877F2] hover:bg-[#1877F2] hover:text-white">
-                            <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.75 8.43-4.91 8.43-9.93z"/></svg>
+                    <div class="mt-6 flex items-center gap-3">
+                        {{-- Official Full-Color Facebook Icon --}}
+                        <a href="{{ $company['facebook'] }}" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook" class="flex h-10 w-10 items-center justify-center rounded-full shadow-sm transition duration-200 hover:-translate-y-0.5 hover:scale-105 hover:shadow-md">
+                            <svg class="h-10 w-10" viewBox="0 0 48 48" fill="none">
+                                <circle cx="24" cy="24" r="24" fill="#1877F2"/>
+                                <path d="M32.4 30.2L33.5 23H26.6V18.3C26.6 16.3 27.6 14.4 30.7 14.4H33.9V8.3C33.9 8.3 31 7.8 28.2 7.8C22.4 7.8 18.6 11.3 18.6 17.7V23H12.3V30.2H18.6V47.4C19.9 47.6 21.2 47.7 22.6 47.7C24 47.7 25.3 47.6 26.6 47.4V30.2H32.4Z" fill="#FFFFFF"/>
+                            </svg>
                         </a>
-                        <a href="{{ $company['linkedin_md'] }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-2xs transition hover:-translate-y-0.5 hover:border-[#0A66C2] hover:bg-[#0A66C2] hover:text-white">
-                            <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                        {{-- Official Full-Color LinkedIn Icon --}}
+                        <a href="{{ $company['linkedin_md'] }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" class="flex h-10 w-10 items-center justify-center rounded-full shadow-sm transition duration-200 hover:-translate-y-0.5 hover:scale-105 hover:shadow-md">
+                            <svg class="h-10 w-10" viewBox="0 0 48 48" fill="none">
+                                <circle cx="24" cy="24" r="24" fill="#0A66C2"/>
+                                <path d="M16.4 19.6H12.3V33.6H16.4V19.6ZM14.35 12.8C13.02 12.8 11.95 13.88 11.95 15.2C11.95 16.52 13.02 17.6 14.35 17.6C15.68 17.6 16.75 16.52 16.75 15.2C16.75 13.88 15.68 12.8 14.35 12.8ZM35.6 25.6C35.6 21.3 33.3 19.2 29.9 19.2C27.5 19.2 26.1 20.5 25.5 21.5V19.6H21.5C21.55 20.8 21.5 33.6 21.5 33.6H25.5V25.9C25.5 25.47 25.54 25.05 25.67 24.75C26.02 23.9 26.82 23.02 28.18 23.02C29.95 23.02 30.72 24.37 30.72 26.35V33.6H35.6V25.6Z" fill="#FFFFFF"/>
+                            </svg>
                         </a>
-                        <a href="https://wa.me/8801755521596" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-2xs transition hover:-translate-y-0.5 hover:border-[#25D366] hover:bg-[#25D366] hover:text-white">
-                            <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 13.98c-.24.68-1.42 1.31-1.96 1.39-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+                        {{-- Official Full-Color WhatsApp Icon --}}
+                        <a href="https://wa.me/8801755521596" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" class="flex h-10 w-10 items-center justify-center rounded-full shadow-sm transition duration-200 hover:-translate-y-0.5 hover:scale-105 hover:shadow-md">
+                            <svg class="h-10 w-10" viewBox="0 0 48 48" fill="none">
+                                <circle cx="24" cy="24" r="24" fill="#25D366"/>
+                                <path d="M24.06 11.5C17.24 11.5 11.68 17.06 11.68 23.88C11.68 26.06 12.25 28.19 13.33 30.06L11.58 36.45L18.14 34.73C19.95 35.72 21.99 36.24 24.06 36.24C30.88 36.24 36.44 30.68 36.44 23.86C36.44 20.55 35.15 17.44 32.81 15.11C30.48 12.78 27.37 11.5 24.06 11.5ZM31.32 28.97C31.02 29.82 29.55 30.61 28.87 30.71C28.25 30.81 27.45 30.85 26.57 30.57C26.03 30.4 25.35 30.17 24.46 29.78C20.75 28.18 18.32 24.42 18.13 24.17C17.95 23.92 16.62 22.16 16.62 20.34C16.62 18.51 17.58 17.61 17.92 17.24C18.26 16.86 18.67 16.77 18.92 16.77C19.17 16.77 19.42 16.77 19.63 16.78C19.86 16.79 20.17 16.69 20.47 17.42C20.78 18.17 21.52 19.99 21.62 20.18C21.71 20.37 21.77 20.58 21.65 20.83C21.52 21.08 21.46 21.23 21.27 21.46C21.08 21.67 20.88 21.95 20.71 22.11C20.52 22.3 20.33 22.5 20.55 22.87C20.76 23.25 21.51 24.46 22.61 25.44C24.02 26.7 25.22 27.09 25.6 27.28C25.97 27.46 26.19 27.43 26.41 27.19C26.62 26.94 27.34 26.1 27.59 25.73C27.84 25.35 28.09 25.42 28.43 25.54C28.77 25.67 30.6 26.57 30.98 26.75C31.35 26.94 31.6 27.03 31.69 27.19C31.78 27.34 31.78 28.12 31.32 28.97Z" fill="#FFFFFF"/>
+                            </svg>
                         </a>
-                        <a href="{{ $company['website'] }}" target="_blank" rel="noopener" aria-label="Official Website" title="Official Website" class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-2xs transition hover:-translate-y-0.5 hover:border-slate-950 hover:bg-slate-950 hover:text-white">
-                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        {{-- Official Colorful Gmail / Email Icon --}}
+                        <a href="mailto:{{ $company['email'] }}" aria-label="Email" title="Email" class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:scale-105 hover:shadow-md">
+                            <svg class="h-5 w-5" viewBox="0 0 48 48" fill="none">
+                                <path d="M6 12C6 9.8 7.8 8 10 8H12L24 17.5L36 8H38C40.2 8 42 9.8 42 12V36C42 38.2 40.2 40 38 40H34V20.5L24 28L14 20.5V40H10C7.8 40 6 38.2 6 36V12Z" fill="#EA4335"/>
+                                <path d="M6 12C6 9.8 7.8 8 10 8H12L14 9.6V40H10C7.8 40 6 38.2 6 36V12Z" fill="#4285F4"/>
+                                <path d="M42 12C42 9.8 40.2 8 38 8H36L34 9.6V40H38C40.2 40 42 38.2 42 36V12Z" fill="#34A853"/>
+                                <path d="M36 8L24 17.5L34 20.5V9.6L36 8Z" fill="#FBBC05"/>
+                            </svg>
                         </a>
-                        <a href="mailto:{{ $company['email'] }}" aria-label="Email" title="Email" class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-2xs transition hover:-translate-y-0.5 hover:border-amber-600 hover:bg-amber-600 hover:text-white">
-                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/></svg>
+                        {{-- Colorful Official Website Icon --}}
+                        <a href="{{ $company['website'] }}" target="_blank" rel="noopener" aria-label="Official Website" title="Official Website" class="flex h-10 w-10 items-center justify-center rounded-full shadow-sm transition duration-200 hover:-translate-y-0.5 hover:scale-105 hover:shadow-md">
+                            <svg class="h-10 w-10" viewBox="0 0 48 48" fill="none">
+                                <circle cx="24" cy="24" r="24" fill="url(#webGradFooter)"/>
+                                <defs><linearGradient id="webGradFooter" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#0284C7"/><stop offset="1" stop-color="#0F2942"/></linearGradient></defs>
+                                <circle cx="24" cy="24" r="11" stroke="#FFFFFF" stroke-width="2.2"/>
+                                <path d="M13 24H35M24 13C26.9 16 28.5 19.9 28.5 24C28.5 28.1 26.9 32 24 35C21.1 32 19.5 28.1 19.5 24C19.5 19.9 21.1 16 24 13Z" stroke="#FFFFFF" stroke-width="2.2"/>
+                            </svg>
                         </a>
                     </div>
                 </div>
