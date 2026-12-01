@@ -264,16 +264,16 @@
                 </div>
             </div>
 
-            {{-- Banner 3: Clean High-Contrast Executive Six Pillars Banner --}}
-            <div data-reveal class="group relative overflow-hidden rounded-[22px] border border-slate-200 shadow-sm sm:rounded-[28px]">
-                <img src="{{ asset('images/solar/banner-solar-cells.jpg') }}" alt="Bifacial Solar Silicon Engineering" class="absolute inset-0 h-full w-full object-cover contrast-[1.06] transition duration-700 group-hover:scale-[1.03]">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/72 to-slate-950/35"></div>
-                <div class="relative z-10 flex flex-col justify-end p-6 sm:p-10">
+            {{-- Banner 3: Grand Full-Scale Solar Farm + Six Industrial Pillars --}}
+            <div data-reveal class="group relative flex min-h-[480px] flex-col justify-end overflow-hidden rounded-[22px] border border-slate-200 shadow-sm sm:min-h-[580px] sm:rounded-[28px]">
+                <img src="{{ asset('images/solar/banner-solar-farm.jpg') }}" alt="Utility-Scale Solar Power Array" class="absolute inset-0 h-full w-full object-cover object-center contrast-[1.05] saturate-[1.08] transition duration-700 group-hover:scale-[1.03]">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/50 to-transparent"></div>
+                <div class="relative z-10 p-6 sm:p-10">
                     <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-400">Integrated Platform</span>
-                    <h2 data-text-animate class="mt-1.5 font-display text-2xl font-bold text-white sm:text-3xl">Six Industrial Pillars</h2>
+                    <h2 data-text-animate class="mt-1.5 font-display text-2xl font-bold text-white sm:text-4xl">Six Industrial Pillars</h2>
                     <div class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                         @foreach($businessPillars as $pillar)
-                            <div class="flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-md transition hover:bg-white/20">
+                            <div class="flex items-center gap-3 rounded-xl border border-white/20 bg-slate-950/45 px-4 py-3 backdrop-blur-md transition hover:border-amber-400/50 hover:bg-slate-950/65">
                                 <span class="font-mono text-xs font-bold text-amber-400">{{ $pillar['number'] }}</span>
                                 <span class="text-xs font-semibold text-white sm:text-sm">{{ $pillar['title'] }}</span>
                             </div>
