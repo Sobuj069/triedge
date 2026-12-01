@@ -15,6 +15,16 @@ document.addEventListener('alpine:init', () => {
         mobileNavOpen: false,
         activeLeaderModal: null,
 
+        // Live Hero Typing Animation state
+        typedText: 'Built to Scale.',
+        typingPhrases: [
+            'Built to Scale.',
+            'Built to Perform.',
+            'Built for Industry.',
+            'Powered by Solar.',
+        ],
+        typingTimer: null,
+
         enquiry: {
             name: '',
             email: '',
@@ -28,6 +38,8 @@ document.addEventListener('alpine:init', () => {
         submitErrors: {},
 
         init() {
+            this.startTypingLoop();
+
             this.$nextTick(() => {
                 initMotionUI();
 
@@ -36,6 +48,39 @@ document.addEventListener('alpine:init', () => {
                     this.sceneInstance = new SolarSystemScene({ container });
                 }
             });
+        },
+
+        startTypingLoop() {
+            let phraseIndex = 0;
+            let charIndex = this.typingPhrases[0].length;
+            let deleting = true;
+
+            const step = () => {
+                const current = this.typingPhrases[phraseIndex];
+
+                if (deleting) {
+                    charIndex--;
+                    this.typedText = current.slice(0, Math.max(0, charIndex));
+                    if (charIndex <= 0) {
+                        deleting = false;
+                        phraseIndex = (phraseIndex + 1) % this.typingPhrases.length;
+                        this.typingTimer = setTimeout(step, 340);
+                        return;
+                    }
+                    this.typingTimer = setTimeout(step, 42);
+                } else {
+                    charIndex++;
+                    this.typedText = current.slice(0, charIndex);
+                    if (charIndex >= current.length) {
+                        deleting = true;
+                        this.typingTimer = setTimeout(step, 2100);
+                        return;
+                    }
+                    this.typingTimer = setTimeout(step, 78);
+                }
+            };
+
+            this.typingTimer = setTimeout(step, 1800);
         },
 
         get productCategories() {

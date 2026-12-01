@@ -66,7 +66,40 @@ export function initMotionUI() {
         io.observe(el);
     });
 
-    // 5. Staggered reveal for card groups
+    // 5. Masked word-by-word text reveal animation
+    const textEls = document.querySelectorAll('[data-text-animate]');
+    const textIo = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                textIo.unobserve(el);
+                const inners = el.querySelectorAll('.text-word-inner');
+                if (!inners.length) return;
+                animate(
+                    inners,
+                    { y: ['105%', '0%'], opacity: [0, 1] },
+                    { duration: 0.72, delay: stagger(0.07), ease: EASE_SPRING }
+                );
+            });
+        },
+        { threshold: 0.15 }
+    );
+
+    textEls.forEach((el) => {
+        const raw = el.textContent.trim();
+        if (!raw) return;
+        const words = raw.split(/\s+/);
+        el.innerHTML = words
+            .map(
+                (w) =>
+                    `<span class="text-word-mask"><span class="text-word-inner" style="opacity:0;transform:translateY(105%)">${w}</span></span>`
+            )
+            .join(' ');
+        textIo.observe(el);
+    });
+
+    // 6. Staggered reveal for card groups
     const groupIo = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
