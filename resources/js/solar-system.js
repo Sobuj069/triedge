@@ -2,138 +2,114 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 /**
- * Generates a procedural CanvasTexture for each planet style or solar surface.
+ * Generates a realistic monocrystalline silicon PV cell grid texture (LONGi Hi-MO 7 style).
  */
-function createProceduralTexture(style, primaryHex, secondaryHex) {
+function createSolarPanelTexture() {
     const canvas = document.createElement('canvas');
     canvas.width = 512;
-    canvas.height = 256;
+    canvas.height = 512;
     const ctx = canvas.getContext('2d');
 
-    const grad = ctx.createLinearGradient(0, 0, 512, 256);
-    grad.addColorStop(0, primaryHex);
-    grad.addColorStop(0.55, secondaryHex);
-    grad.addColorStop(1, primaryHex);
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 512, 256);
+    // Deep photovoltaic navy-black silicon base
+    ctx.fillStyle = '#09162a';
+    ctx.fillRect(0, 0, 512, 512);
 
-    if (style === 'sun') {
-        const sunGrad = ctx.createRadialGradient(256, 128, 12, 256, 128, 256);
-        sunGrad.addColorStop(0, '#fffbeb');
-        sunGrad.addColorStop(0.35, '#fde047');
-        sunGrad.addColorStop(0.7, '#f59e0b');
-        sunGrad.addColorStop(1, '#ea580c');
-        ctx.fillStyle = sunGrad;
-        ctx.fillRect(0, 0, 512, 256);
+    const cols = 6;
+    const rows = 12;
+    const pad = 10;
+    const cellW = (512 - pad * 2) / cols;
+    const cellH = (512 - pad * 2) / rows;
 
-        for (let i = 0; i < 420; i++) {
-            const x = Math.random() * 512;
-            const y = Math.random() * 256;
-            const r = 2 + Math.random() * 14;
-            ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 251, 235, 0.18)' : 'rgba(194, 65, 12, 0.22)';
+    for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+            const x = pad + c * cellW + 2;
+            const y = pad + r * cellH + 2;
+            const w = cellW - 4;
+            const h = cellH - 4;
+
+            const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+            grad.addColorStop(0, '#0d2242');
+            grad.addColorStop(0.5, '#102a52');
+            grad.addColorStop(1, '#091930');
+            ctx.fillStyle = grad;
+            ctx.fillRect(x, y, w, h);
+
+            // Fine silver horizontal busbars
+            ctx.strokeStyle = 'rgba(203, 213, 225, 0.25)';
+            ctx.lineWidth = 0.8;
+            for (let b = 1; b <= 3; b++) {
+                const by = y + (h * b) / 4;
+                ctx.beginPath();
+                ctx.moveTo(x, by);
+                ctx.lineTo(x + w, by);
+                ctx.stroke();
+            }
+
+            // Center vertical tabbing ribbon
+            ctx.strokeStyle = 'rgba(226, 232, 240, 0.42)';
+            ctx.lineWidth = 1.1;
             ctx.beginPath();
-            ctx.arc(x, y, r, 0, Math.PI * 2);
-            ctx.fill();
-        }
-    } else if (style === 'gas_giant' || style === 'ringed') {
-        for (let y = 0; y < 256; y += 6) {
-            const alpha = 0.08 + Math.random() * 0.24;
-            ctx.fillStyle = y % 12 === 0 ? `rgba(255,255,255,${alpha})` : `rgba(15,23,42,${alpha * 0.7})`;
-            ctx.fillRect(0, y, 512, 3 + Math.random() * 5);
-        }
-    } else if (style === 'terrestrial' || style === 'solar_gold') {
-        for (let i = 0; i < 70; i++) {
-            const x = Math.random() * 512;
-            const y = Math.random() * 256;
-            const rx = 14 + Math.random() * 38;
-            const ry = 8 + Math.random() * 24;
-            ctx.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.22)' : 'rgba(2, 132, 199, 0.26)';
-            ctx.beginPath();
-            ctx.ellipse(x, y, rx, ry, Math.random() * Math.PI, 0, Math.PI * 2);
-            ctx.fill();
-        }
-    } else if (style === 'tech_grid') {
-        ctx.strokeStyle = 'rgba(199, 210, 254, 0.38)';
-        ctx.lineWidth = 1.5;
-        for (let x = 0; x <= 512; x += 32) {
-            ctx.beginPath();
-            ctx.moveTo(x, 0);
-            ctx.lineTo(x, 256);
+            ctx.moveTo(x + w * 0.5, y);
+            ctx.lineTo(x + w * 0.5, y + h);
             ctx.stroke();
-        }
-        for (let y = 0; y <= 256; y += 32) {
-            ctx.beginPath();
-            ctx.moveTo(0, y);
-            ctx.lineTo(512, y);
-            ctx.stroke();
-        }
-    } else {
-        for (let i = 0; i < 160; i++) {
-            const x = Math.random() * 512;
-            const y = Math.random() * 256;
-            const r = 3 + Math.random() * 14;
-            ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.18)';
-            ctx.beginPath();
-            ctx.arc(x, y, r, 0, Math.PI * 2);
-            ctx.fill();
         }
     }
 
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.wrapS = THREE.RepeatWrapping;
-    texture.wrapT = THREE.ClampToEdgeWrapping;
-    texture.colorSpace = THREE.SRGBColorSpace;
-    return texture;
+    // Subtle brushed aluminum inner border
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(4, 4, 504, 504);
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    return tex;
 }
 
-function createGlowSprite(colorHex, size = 128) {
-    const canvas = document.createElement('canvas');
-    canvas.width = size;
-    canvas.height = size;
-    const ctx = canvas.getContext('2d');
-    const c = new THREE.Color(colorHex);
-    const r = Math.round(c.r * 255);
-    const g = Math.round(c.g * 255);
-    const b = Math.round(c.b * 255);
-
-    const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-    grad.addColorStop(0, `rgba(255, 251, 235, 0.95)`);
-    grad.addColorStop(0.24, `rgba(${r}, ${g}, ${b}, 0.72)`);
-    grad.addColorStop(0.55, `rgba(${r}, ${g}, ${b}, 0.22)`);
-    grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
-
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, size, size);
-
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    return new THREE.SpriteMaterial({
-        map: texture,
-        transparent: true,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-    });
-}
-
-function createRingTexture(colorHex) {
+/**
+ * Generates an industrial equipment faceplate texture (Inverter / BESS / Smart Meter).
+ */
+function createEquipmentFaceTexture(title, subtitle, accentColor) {
     const canvas = document.createElement('canvas');
     canvas.width = 256;
-    canvas.height = 32;
+    canvas.height = 384;
     const ctx = canvas.getContext('2d');
-    const c = new THREE.Color(colorHex);
-    const r = Math.round(c.r * 255);
-    const g = Math.round(c.g * 255);
-    const b = Math.round(c.b * 255);
 
-    const grad = ctx.createLinearGradient(0, 0, 256, 0);
-    grad.addColorStop(0, `rgba(${r},${g},${b},0.0)`);
-    grad.addColorStop(0.25, `rgba(${r},${g},${b},0.55)`);
-    grad.addColorStop(0.45, `rgba(255,255,255,0.35)`);
-    grad.addColorStop(0.68, `rgba(${r},${g},${b},0.65)`);
-    grad.addColorStop(1, `rgba(${r},${g},${b},0.0)`);
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(0, 0, 256, 384);
 
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 256, 32);
+    // Top accent bar
+    ctx.fillStyle = accentColor;
+    ctx.fillRect(0, 0, 256, 18);
+
+    // Title
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 20px sans-serif';
+    ctx.fillText(title, 20, 56);
+
+    ctx.fillStyle = '#475569';
+    ctx.font = '13px sans-serif';
+    ctx.fillText(subtitle, 20, 78);
+
+    // Digital telemetry display screen
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(22, 102, 212, 74);
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = 'bold 16px monospace';
+    ctx.fillText('ONLINE • 98.8% EFF', 34, 134);
+    ctx.fillStyle = '#34d399';
+    ctx.font = '13px monospace';
+    ctx.fillText('GRID SYNC: 400V 50Hz', 34, 158);
+
+    // Cooling louver slots
+    ctx.fillStyle = '#cbd5e1';
+    for (let y = 210; y < 340; y += 14) {
+        ctx.fillRect(24, y, 208, 6);
+    }
+
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(2, 2, 252, 380);
 
     const tex = new THREE.CanvasTexture(canvas);
     tex.colorSpace = THREE.SRGBColorSpace;
@@ -149,281 +125,513 @@ export class SolarSystemScene {
         this.onLabelsUpdate = onLabelsUpdate;
 
         this.isPlaying = true;
-        this.speedMultiplier = 1.0;
-        this.showOrbits = true;
+        this.solarHour = 12.5; // 12:30 PM peak solar
+        this.showFlow = true;
+        this.showLabels = true;
         this.wheelZoomEnabled = false;
         this.selectedSlug = null;
         this.hoveredSlug = null;
 
-        this.planets = [];
-        this.orbitLines = [];
+        this.subsystems = {};
         this.clickableMeshes = [];
+        this.flowParticles = [];
+        this.fanRotors = [];
         this.cameraTransition = null;
 
         this.raycaster = new THREE.Raycaster();
         this.pointer = new THREE.Vector2(-99, -99);
         this.pointerDownPos = { x: 0, y: 0 };
-
         this.clock = new THREE.Clock();
-        this.elapsedSimTime = 0;
 
         this.init();
     }
 
     init() {
         const width = this.container.clientWidth || window.innerWidth;
-        const height = this.container.clientHeight || 680;
+        const height = this.container.clientHeight || 620;
 
         this.scene = new THREE.Scene();
-        this.scene.fog = new THREE.FogExp2(0x040712, 0.0042);
+        this.scene.background = new THREE.Color(0xf4f7fb);
+        this.scene.fog = new THREE.Fog(0xf4f7fb, 55, 135);
 
-        this.camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 450);
-        const targetOffsetX = width >= 1024 ? -7 : 0;
-        this.defaultCamPos = new THREE.Vector3(targetOffsetX, 34, 62);
-        this.defaultTarget = new THREE.Vector3(targetOffsetX, 0, 0);
+        this.camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 250);
+        this.defaultCamPos = new THREE.Vector3(24, 17, 27);
+        this.defaultTarget = new THREE.Vector3(0, 2.2, 0);
         this.camera.position.copy(this.defaultCamPos);
 
         this.renderer = new THREE.WebGLRenderer({
             antialias: true,
-            alpha: true,
             powerPreference: 'high-performance',
         });
         this.renderer.setSize(width, height);
         this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        this.renderer.shadowMap.enabled = true;
+        this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        this.renderer.toneMappingExposure = 1.15;
+        this.renderer.toneMappingExposure = 1.06;
         this.container.appendChild(this.renderer.domElement);
 
         this.controls = new OrbitControls(this.camera, this.renderer.domElement);
         this.controls.enableDamping = true;
         this.controls.dampingFactor = 0.06;
+        this.controls.target.copy(this.defaultTarget);
         this.controls.minDistance = 8;
-        this.controls.maxDistance = 130;
-        this.controls.maxPolarAngle = Math.PI * 0.85;
+        this.controls.maxDistance = 58;
+        this.controls.maxPolarAngle = Math.PI * 0.48;
         this.controls.enableZoom = this.wheelZoomEnabled;
-        this.controls.enablePan = false;
 
-        this.buildLights();
-        this.buildStarfield();
-        this.buildSun();
-        this.buildAsteroidBelt();
-        this.buildPlanets();
+        this.buildLighting();
+        this.buildSiteGround();
+        this.buildFactoryAndPVArray();
+        this.buildInverterStation();
+        this.buildBESSContainer();
+        this.buildGridMeteringStation();
+        this.buildIndustrialLoadWing();
+        this.buildPowerConduits();
 
+        this.updateSunPosition(this.solarHour);
         this.bindEvents();
         this.animate();
     }
 
-    buildLights() {
-        const ambient = new THREE.AmbientLight(0x94a3b8, 0.48);
-        this.scene.add(ambient);
-
-        const hemi = new THREE.HemisphereLight(0xfde68a, 0x0f172a, 0.55);
+    buildLighting() {
+        const hemi = new THREE.HemisphereLight(0xffffff, 0xdbe4f0, 1.05);
         this.scene.add(hemi);
 
-        this.sunLight = new THREE.PointLight(0xffd27d, 3.8, 220, 0.8);
-        this.sunLight.position.set(0, 0, 0);
+        const fillLight = new THREE.DirectionalLight(0xe2e8f0, 0.6);
+        fillLight.position.set(-18, 14, -14);
+        this.scene.add(fillLight);
+
+        this.sunLight = new THREE.DirectionalLight(0xfff7ed, 2.35);
+        this.sunLight.castShadow = true;
+        this.sunLight.shadow.mapSize.width = 2048;
+        this.sunLight.shadow.mapSize.height = 2048;
+        this.sunLight.shadow.camera.near = 2;
+        this.sunLight.shadow.camera.far = 80;
+        const d = 24;
+        this.sunLight.shadow.camera.left = -d;
+        this.sunLight.shadow.camera.right = d;
+        this.sunLight.shadow.camera.top = d;
+        this.sunLight.shadow.camera.bottom = -d;
+        this.sunLight.shadow.bias = -0.0005;
         this.scene.add(this.sunLight);
     }
 
-    buildStarfield() {
-        const starCount = 2600;
-        const positions = new Float32Array(starCount * 3);
-        const colors = new Float32Array(starCount * 3);
+    updateSunPosition(hour) {
+        this.solarHour = hour;
+        // Map 06:00..18:00 to sun arc (east -> zenith -> west)
+        const normalized = THREE.MathUtils.clamp((hour - 6) / 12, 0.04, 0.96);
+        const angle = normalized * Math.PI;
+        const radius = 34;
+        const x = -Math.cos(angle) * radius;
+        const y = Math.max(4.5, Math.sin(angle) * radius);
+        const z = 14;
 
-        const palette = [
-            new THREE.Color('#ffffff'),
-            new THREE.Color('#fde68a'),
-            new THREE.Color('#7dd3fc'),
-            new THREE.Color('#c4b5fd'),
+        this.sunLight.position.set(x, y, z);
+
+        // Subtle realistic daylight warmth shift at morning/evening
+        const elevation = Math.sin(angle);
+        this.sunLight.intensity = 1.1 + elevation * 1.4;
+        this.sunLight.color.setHSL(0.09, 0.55 - elevation * 0.42, 0.92);
+    }
+
+    buildSiteGround() {
+        const groundGeo = new THREE.PlaneGeometry(160, 160);
+        const groundMat = new THREE.MeshStandardMaterial({
+            color: 0xeef2f6,
+            roughness: 0.92,
+            metalness: 0.0,
+        });
+        const ground = new THREE.Mesh(groundGeo, groundMat);
+        ground.rotation.x = -Math.PI / 2;
+        ground.receiveShadow = true;
+        this.scene.add(ground);
+
+        const grid = new THREE.GridHelper(64, 32, 0xcbd5e1, 0xe2e8f0);
+        grid.position.y = 0.01;
+        this.scene.add(grid);
+
+        // Concrete industrial compound apron
+        const apron = new THREE.Mesh(
+            new THREE.BoxGeometry(27, 0.14, 19),
+            new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.88 })
+        );
+        apron.position.set(0, 0.07, 0);
+        apron.receiveShadow = true;
+        this.scene.add(apron);
+    }
+
+    registerSubsystem(slug, group, anchorPos, cameraOffset) {
+        const node = this.nodes.find((n) => n.slug === slug) || { slug, name: slug, badge: '' };
+        this.subsystems[slug] = {
+            node,
+            group,
+            anchorPos: anchorPos.clone(),
+            cameraOffset: cameraOffset.clone(),
+        };
+        group.traverse((child) => {
+            if (child.isMesh) {
+                child.userData.subsystemSlug = slug;
+                this.clickableMeshes.push(child);
+            }
+        });
+    }
+
+    buildFactoryAndPVArray() {
+        const group = new THREE.Group();
+
+        // Main industrial building base
+        const buildingMat = new THREE.MeshStandardMaterial({
+            color: 0xf8fafc,
+            roughness: 0.72,
+            metalness: 0.08,
+        });
+        const trimMat = new THREE.MeshStandardMaterial({
+            color: 0x334155,
+            roughness: 0.5,
+            metalness: 0.35,
+        });
+        const roofMat = new THREE.MeshStandardMaterial({
+            color: 0xdbe3ec,
+            roughness: 0.85,
+        });
+
+        const building = new THREE.Mesh(new THREE.BoxGeometry(14.5, 4.2, 10.5), buildingMat);
+        building.position.set(-3.2, 2.24, -1.8);
+        building.castShadow = true;
+        building.receiveShadow = true;
+        group.add(building);
+
+        // Roof deck & parapet
+        const roofDeck = new THREE.Mesh(new THREE.BoxGeometry(14.7, 0.16, 10.7), roofMat);
+        roofDeck.position.set(-3.2, 4.4, -1.8);
+        roofDeck.receiveShadow = true;
+        group.add(roofDeck);
+
+        const parapetMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.6, metalness: 0.25 });
+        const parapetFront = new THREE.Mesh(new THREE.BoxGeometry(14.8, 0.35, 0.2), parapetMat);
+        parapetFront.position.set(-3.2, 4.55, 3.45);
+        const parapetBack = parapetFront.clone();
+        parapetBack.position.z = -7.05;
+        group.add(parapetFront, parapetBack);
+
+        // Architectural glazing strip on facade
+        const glassMat = new THREE.MeshPhysicalMaterial({
+            color: 0x0f2942,
+            roughness: 0.12,
+            metalness: 0.2,
+            clearcoat: 1.0,
+        });
+        const facadeWindows = new THREE.Mesh(new THREE.BoxGeometry(11.5, 1.15, 0.1), glassMat);
+        facadeWindows.position.set(-3.2, 2.5, 3.48);
+        group.add(facadeWindows);
+
+        // Rooftop LONGi Hi-MO 7 Bifacial PV Array (3 rows x 6 panels)
+        const pvTex = createSolarPanelTexture();
+        const pvSurfaceMat = new THREE.MeshPhysicalMaterial({
+            map: pvTex,
+            roughness: 0.18,
+            metalness: 0.25,
+            clearcoat: 0.95,
+            clearcoatRoughness: 0.08,
+        });
+        const frameMat = new THREE.MeshStandardMaterial({
+            color: 0xcbd5e1,
+            roughness: 0.35,
+            metalness: 0.8,
+        });
+
+        const rows = 3;
+        const cols = 6;
+        const tilt = 0.36; // ~21 deg tilt
+        const startX = -8.7;
+        const startZ = -5.2;
+
+        for (let r = 0; r < rows; r++) {
+            const rowZ = startZ + r * 3.1;
+            // Longitudinal aluminum mounting rail
+            const rail = new THREE.Mesh(new THREE.BoxGeometry(12.2, 0.08, 0.1), frameMat);
+            rail.position.set(-3.2, 4.65, rowZ);
+            group.add(rail);
+
+            for (let c = 0; c < cols; c++) {
+                const px = startX + c * 2.15;
+                const panelGroup = new THREE.Group();
+                panelGroup.position.set(px, 5.02, rowZ);
+                panelGroup.rotation.x = tilt;
+
+                const backing = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.06, 2.2), frameMat);
+                backing.castShadow = true;
+                backing.receiveShadow = true;
+                panelGroup.add(backing);
+
+                const cells = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 2.12), pvSurfaceMat);
+                cells.rotation.x = -Math.PI / 2;
+                cells.position.y = 0.035;
+                panelGroup.add(cells);
+
+                // Rear strut support
+                const strut = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.55, 0.08), trimMat);
+                strut.position.set(px, 4.74, rowZ - 0.65);
+                strut.castShadow = true;
+                group.add(strut);
+                group.add(panelGroup);
+            }
+        }
+
+        this.scene.add(group);
+        this.registerSubsystem('pv-array', group, new THREE.Vector3(-3.2, 6.2, -1.8), new THREE.Vector3(9, 7.5, 11.5));
+    }
+
+    buildInverterStation() {
+        const group = new THREE.Group();
+        const pad = new THREE.Mesh(
+            new THREE.BoxGeometry(5.2, 0.22, 2.6),
+            new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.85 })
+        );
+        pad.position.set(6.5, 0.25, -4.4);
+        pad.receiveShadow = true;
+        group.add(pad);
+
+        // Galvanized Unistrut mounting frame
+        const steelMat = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.7, roughness: 0.35 });
+        const rackBack = new THREE.Mesh(new THREE.BoxGeometry(4.6, 2.4, 0.14), steelMat);
+        rackBack.position.set(6.5, 1.55, -5.1);
+        rackBack.castShadow = true;
+        group.add(rackBack);
+
+        // 3x Haier Energy HS3P-25KA String Inverters
+        const invFace = createEquipmentFaceTexture('Haier HS3P', '25kW Three-Phase', '#0284c7');
+        const cabinetMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4, metalness: 0.15 });
+        const faceMat = new THREE.MeshStandardMaterial({ map: invFace, roughness: 0.35 });
+
+        for (let i = 0; i < 3; i++) {
+            const ix = 4.9 + i * 1.6;
+            const inv = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.55, 0.55), [
+                cabinetMat,
+                cabinetMat,
+                cabinetMat,
+                cabinetMat,
+                faceMat,
+                steelMat,
+            ]);
+            inv.position.set(ix, 1.65, -4.75);
+            inv.castShadow = true;
+            inv.receiveShadow = true;
+            group.add(inv);
+        }
+
+        this.scene.add(group);
+        this.registerSubsystem('string-inverters', group, new THREE.Vector3(6.5, 2.8, -4.7), new THREE.Vector3(4.5, 3.8, 7.5));
+    }
+
+    buildBESSContainer() {
+        const group = new THREE.Group();
+        const pad = new THREE.Mesh(
+            new THREE.BoxGeometry(6.8, 0.24, 3.6),
+            new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.85 })
+        );
+        pad.position.set(7.2, 0.26, 0.2);
+        pad.receiveShadow = true;
+        group.add(pad);
+
+        // HiTHIUM C&I BESS Container Unit
+        const containerFace = createEquipmentFaceTexture('HiTHIUM BESS', 'C&I LFP Storage', '#059669');
+        const shellMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.42, metalness: 0.2 });
+        const darkTrim = new THREE.MeshStandardMaterial({ color: 0x0f2942, roughness: 0.5, metalness: 0.3 });
+        const bessFaceMat = new THREE.MeshStandardMaterial({ map: containerFace, roughness: 0.35 });
+
+        const mainBess = new THREE.Mesh(new THREE.BoxGeometry(3.8, 2.55, 2.2), [
+            shellMat,
+            shellMat,
+            darkTrim,
+            darkTrim,
+            bessFaceMat,
+            shellMat,
+        ]);
+        mainBess.position.set(6.0, 1.65, 0.2);
+        mainBess.castShadow = true;
+        mainBess.receiveShadow = true;
+        group.add(mainBess);
+
+        // 2x Haier Vestwoods L Series Modular Battery Cabinets
+        const rackFace = createEquipmentFaceTexture('Vestwoods L', '16.07 kWh LFP', '#10b981');
+        const rackFaceMat = new THREE.MeshStandardMaterial({ map: rackFace, roughness: 0.35 });
+        for (let i = 0; i < 2; i++) {
+            const cab = new THREE.Mesh(new THREE.BoxGeometry(1.05, 2.1, 1.25), [
+                shellMat,
+                shellMat,
+                darkTrim,
+                darkTrim,
+                rackFaceMat,
+                shellMat,
+            ]);
+            cab.position.set(8.65 + i * 1.22, 1.42, 0.2);
+            cab.castShadow = true;
+            cab.receiveShadow = true;
+            group.add(cab);
+        }
+
+        this.scene.add(group);
+        this.registerSubsystem('bess-storage', group, new THREE.Vector3(7.2, 3.1, 0.2), new THREE.Vector3(6.2, 4.2, 8.2));
+    }
+
+    buildGridMeteringStation() {
+        const group = new THREE.Group();
+        const pad = new THREE.Mesh(
+            new THREE.BoxGeometry(5.6, 0.24, 3.6),
+            new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.85 })
+        );
+        pad.position.set(7.0, 0.26, 5.4);
+        pad.receiveShadow = true;
+        group.add(pad);
+
+        // Step-up Transformer with radiator cooling fins
+        const tankMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.45, metalness: 0.55 });
+        const tank = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.85, 1.5), tankMat);
+        tank.position.set(5.8, 1.3, 5.4);
+        tank.castShadow = true;
+        group.add(tank);
+
+        for (let f = 0; f < 6; f++) {
+            const fin = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.4, 1.68), tankMat);
+            fin.position.set(5.05 + f * 0.3, 1.25, 5.4);
+            group.add(fin);
+        }
+
+        // Porcelain HV Bushings
+        const bushingMat = new THREE.MeshStandardMaterial({ color: 0x9a3412, roughness: 0.3, metalness: 0.2 });
+        for (let b = 0; b < 3; b++) {
+            const bush = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.1, 0.55, 12), bushingMat);
+            bush.position.set(5.35 + b * 0.45, 2.48, 5.4);
+            group.add(bush);
+        }
+
+        // Net Metering & IoT Switchgear Cabinet
+        const meterFace = createEquipmentFaceTexture('Net Meter', 'SREDA / BREB', '#d97706');
+        const meterCab = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.1, 1.2), [
+            new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.45 }),
+            new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.45 }),
+            tankMat,
+            tankMat,
+            new THREE.MeshStandardMaterial({ map: meterFace, roughness: 0.35 }),
+            new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.45 }),
+        ]);
+        meterCab.position.set(8.3, 1.42, 5.4);
+        meterCab.castShadow = true;
+        group.add(meterCab);
+
+        this.scene.add(group);
+        this.registerSubsystem('grid-metering', group, new THREE.Vector3(7.0, 2.9, 5.4), new THREE.Vector3(5.8, 4.0, 8.0));
+    }
+
+    buildIndustrialLoadWing() {
+        const group = new THREE.Group();
+
+        // Rooftop HVAC / VFD Exhaust Fan Units on the factory roof & side bay
+        const housingMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.45, metalness: 0.4 });
+        const bladeMat = new THREE.MeshStandardMaterial({ color: 0x0f2942, roughness: 0.35, metalness: 0.6 });
+
+        for (let i = 0; i < 2; i++) {
+            const hx = -7.5 + i * 2.4;
+            const box = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.7, 1.4), housingMat);
+            box.position.set(hx, 4.82, 2.0);
+            box.castShadow = true;
+            group.add(box);
+
+            const fanHub = new THREE.Group();
+            fanHub.position.set(hx, 5.2, 2.0);
+            const blade1 = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.04, 0.16), bladeMat);
+            const blade2 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.04, 1.05), bladeMat);
+            fanHub.add(blade1, blade2);
+            group.add(fanHub);
+            this.fanRotors.push(fanHub);
+        }
+
+        // Ground-level VFD Main Distribution Panel beside factory facade
+        const mdbFace = createEquipmentFaceTexture('C&I Load MDB', 'VFD Distribution', '#334155');
+        const mdb = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.2, 1.1), [
+            housingMat,
+            housingMat,
+            bladeMat,
+            bladeMat,
+            new THREE.MeshStandardMaterial({ map: mdbFace, roughness: 0.35 }),
+            housingMat,
+        ]);
+        mdb.position.set(-2.5, 1.24, 5.2);
+        mdb.castShadow = true;
+        group.add(mdb);
+
+        this.scene.add(group);
+        this.registerSubsystem('industrial-load', group, new THREE.Vector3(-2.5, 3.0, 5.2), new THREE.Vector3(6.5, 5.0, 10.0));
+    }
+
+    buildPowerConduits() {
+        const routes = [
+            // PV Array -> String Inverters (DC Bus - Amber)
+            {
+                color: 0xd97706,
+                points: [
+                    new THREE.Vector3(2.8, 4.6, -3.5),
+                    new THREE.Vector3(4.5, 4.6, -4.75),
+                    new THREE.Vector3(4.9, 1.8, -4.75),
+                    new THREE.Vector3(6.5, 1.8, -4.75),
+                ],
+            },
+            // String Inverters -> BESS Storage (DC/AC Storage Link - Emerald)
+            {
+                color: 0x059669,
+                points: [
+                    new THREE.Vector3(6.5, 0.7, -4.4),
+                    new THREE.Vector3(6.5, 0.35, -2.0),
+                    new THREE.Vector3(6.5, 0.35, 0.2),
+                ],
+            },
+            // BESS / Inverters -> Net Metering Station (AC Export - Sky Blue)
+            {
+                color: 0x0284c7,
+                points: [
+                    new THREE.Vector3(7.0, 0.35, 0.6),
+                    new THREE.Vector3(7.0, 0.35, 3.2),
+                    new THREE.Vector3(8.3, 0.5, 5.4),
+                ],
+            },
+            // Inverters / BESS -> Industrial Load MDB (Facility Supply - Navy/Slate)
+            {
+                color: 0x0f2942,
+                points: [
+                    new THREE.Vector3(5.6, 0.35, 0.5),
+                    new THREE.Vector3(2.2, 0.35, 2.8),
+                    new THREE.Vector3(-2.5, 0.5, 5.2),
+                ],
+            },
         ];
 
-        for (let i = 0; i < starCount; i++) {
-            const radius = 85 + Math.random() * 190;
-            const theta = Math.random() * Math.PI * 2;
-            const phi = Math.acos(2 * Math.random() - 1);
-
-            positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-            positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-            positions[i * 3 + 2] = radius * Math.cos(phi);
-
-            const col = palette[i % palette.length];
-            colors[i * 3] = col.r;
-            colors[i * 3 + 1] = col.g;
-            colors[i * 3 + 2] = col.b;
-        }
-
-        const geo = new THREE.BufferGeometry();
-        geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-        const mat = new THREE.PointsMaterial({
-            size: 0.72,
-            vertexColors: true,
-            transparent: true,
-            opacity: 0.88,
-            sizeAttenuation: true,
-        });
-
-        this.starfield = new THREE.Points(geo, mat);
-        this.scene.add(this.starfield);
-    }
-
-    buildSun() {
-        this.sunGroup = new THREE.Group();
-
-        const sunTex = createProceduralTexture('sun', '#fbbf24', '#ea580c');
-        const sunGeo = new THREE.SphereGeometry(4.6, 64, 64);
-        const sunMat = new THREE.MeshBasicMaterial({
-            map: sunTex,
-        });
-        this.sunMesh = new THREE.Mesh(sunGeo, sunMat);
-        this.sunMesh.userData = { isSun: true };
-        this.sunGroup.add(this.sunMesh);
-        this.clickableMeshes.push(this.sunMesh);
-
-        const innerGlow = new THREE.Sprite(createGlowSprite('#f59e0b', 256));
-        innerGlow.scale.set(17.5, 17.5, 1);
-        this.sunGroup.add(innerGlow);
-
-        const outerGlow = new THREE.Sprite(createGlowSprite('#fbbf24', 256));
-        outerGlow.scale.set(27, 27, 1);
-        outerGlow.material.opacity = 0.45;
-        this.sunGroup.add(outerGlow);
-
-        const coreRingGeo = new THREE.TorusGeometry(6.3, 0.045, 16, 120);
-        const coreRingMat = new THREE.MeshBasicMaterial({
-            color: 0xfde68a,
-            transparent: true,
-            opacity: 0.45,
-        });
-        this.sunRing = new THREE.Mesh(coreRingGeo, coreRingMat);
-        this.sunRing.rotation.x = Math.PI * 0.42;
-        this.sunGroup.add(this.sunRing);
-
-        this.scene.add(this.sunGroup);
-    }
-
-    buildAsteroidBelt() {
-        const count = 320;
-        const geo = new THREE.DodecahedronGeometry(0.11, 0);
-        const mat = new THREE.MeshStandardMaterial({
-            color: 0xfbbf24,
-            roughness: 0.65,
-            metalness: 0.45,
-        });
-
-        this.asteroidBelt = new THREE.InstancedMesh(geo, mat, count);
-        const dummy = new THREE.Object3D();
-
-        for (let i = 0; i < count; i++) {
-            const angle = (i / count) * Math.PI * 2 + Math.random() * 0.2;
-            const radius = 28.2 + (Math.random() - 0.5) * 1.9;
-            const y = (Math.random() - 0.5) * 0.85;
-            dummy.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
-            dummy.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
-            const scale = 0.5 + Math.random() * 1.35;
-            dummy.scale.setScalar(scale);
-            dummy.updateMatrix();
-            this.asteroidBelt.setMatrixAt(i, dummy.matrix);
-        }
-
-        this.scene.add(this.asteroidBelt);
-    }
-
-    buildPlanets() {
-        this.nodes.forEach((node) => {
-            const orbitGroup = new THREE.Group();
-            orbitGroup.rotation.z = node.orbit_inclination || 0;
-            orbitGroup.rotation.x = (node.orbit_inclination || 0) * 0.5;
-            this.scene.add(orbitGroup);
-
-            // Orbit ellipse line
-            const segments = 160;
-            const points = [];
-            for (let i = 0; i <= segments; i++) {
-                const theta = (i / segments) * Math.PI * 2;
-                points.push(new THREE.Vector3(Math.cos(theta) * node.orbit_radius, 0, Math.sin(theta) * node.orbit_radius));
-            }
-            const orbitGeo = new THREE.BufferGeometry().setFromPoints(points);
-            const orbitMat = new THREE.LineBasicMaterial({
-                color: new THREE.Color(node.color_primary),
-                transparent: true,
-                opacity: 0.24,
+        routes.forEach((route) => {
+            const curve = new THREE.CatmullRomCurve3(route.points, false, 'catmullrom', 0.15);
+            const tubeGeo = new THREE.TubeGeometry(curve, 36, 0.065, 8, false);
+            const tubeMat = new THREE.MeshStandardMaterial({
+                color: 0x64748b,
+                roughness: 0.4,
+                metalness: 0.65,
             });
-            const orbitLine = new THREE.LineLoop(orbitGeo, orbitMat);
-            orbitGroup.add(orbitLine);
-            this.orbitLines.push({ slug: node.slug, line: orbitLine, baseColor: node.color_primary });
+            const tube = new THREE.Mesh(tubeGeo, tubeMat);
+            this.scene.add(tube);
 
-            // Planet anchor moving along orbit
-            const planetAnchor = new THREE.Group();
-            orbitGroup.add(planetAnchor);
-
-            const tex = createProceduralTexture(node.planet_style, node.color_primary, node.color_secondary);
-            const geo = new THREE.SphereGeometry(node.planet_size, 48, 48);
-            const mat = new THREE.MeshStandardMaterial({
-                map: tex,
-                roughness: 0.52,
-                metalness: 0.18,
-                emissive: new THREE.Color(node.emissive_color),
-                emissiveIntensity: 0.22,
-            });
-
-            const mesh = new THREE.Mesh(geo, mat);
-            mesh.userData = { node };
-            planetAnchor.add(mesh);
-            this.clickableMeshes.push(mesh);
-
-            // Atmosphere rim glow
-            const glowSprite = new THREE.Sprite(createGlowSprite(node.color_primary, 128));
-            glowSprite.scale.set(node.planet_size * 3.4, node.planet_size * 3.4, 1);
-            glowSprite.material.opacity = 0.35;
-            planetAnchor.add(glowSprite);
-
-            // Rings if enabled
-            if (node.has_rings) {
-                const ringGeo = new THREE.RingGeometry(node.planet_size * 1.4, node.planet_size * 2.35, 72);
-                const ringMat = new THREE.MeshBasicMaterial({
-                    map: createRingTexture(node.color_primary),
-                    side: THREE.DoubleSide,
-                    transparent: true,
-                    opacity: 0.85,
-                    depthWrite: false,
+            // Subtle engineering pulse markers along the conduit
+            for (let p = 0; p < 4; p++) {
+                const bead = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.11, 12, 12),
+                    new THREE.MeshBasicMaterial({ color: route.color })
+                );
+                this.scene.add(bead);
+                this.flowParticles.push({
+                    mesh: bead,
+                    curve,
+                    t: p / 4,
+                    speed: 0.24,
                 });
-                const ringMesh = new THREE.Mesh(ringGeo, ringMat);
-                ringMesh.rotation.x = Math.PI * 0.44;
-                ringMesh.rotation.y = 0.22;
-                planetAnchor.add(ringMesh);
             }
-
-            // Orbiting moons
-            const moons = [];
-            for (let m = 0; m < (node.moons_count || 0); m++) {
-                const moonPivot = new THREE.Group();
-                moonPivot.rotation.y = (m * Math.PI * 2) / Math.max(1, node.moons_count);
-                moonPivot.rotation.z = 0.15 * (m + 1);
-                const moonGeo = new THREE.SphereGeometry(Math.max(0.16, node.planet_size * 0.17), 20, 20);
-                const moonMat = new THREE.MeshStandardMaterial({
-                    color: 0xe2e8f0,
-                    emissive: new THREE.Color(node.color_primary),
-                    emissiveIntensity: 0.2,
-                    roughness: 0.6,
-                });
-                const moonMesh = new THREE.Mesh(moonGeo, moonMat);
-                moonMesh.position.x = node.planet_size * (1.85 + m * 0.55);
-                moonPivot.add(moonMesh);
-                planetAnchor.add(moonPivot);
-                moons.push({ pivot: moonPivot, speed: 1.2 + m * 0.45 });
-            }
-
-            this.planets.push({
-                node,
-                orbitGroup,
-                planetAnchor,
-                mesh,
-                glowSprite,
-                moons,
-                angle: node.initial_angle || 0,
-            });
         });
     }
 
@@ -431,7 +639,7 @@ export class SolarSystemScene {
         this.onResize = () => {
             if (!this.container) return;
             const w = this.container.clientWidth || window.innerWidth;
-            const h = this.container.clientHeight || 680;
+            const h = this.container.clientHeight || 620;
             this.camera.aspect = w / h;
             this.camera.updateProjectionMatrix();
             this.renderer.setSize(w, h);
@@ -449,30 +657,19 @@ export class SolarSystemScene {
             const hits = this.raycaster.intersectObjects(this.clickableMeshes, false);
 
             if (hits.length > 0) {
-                const hit = hits[0].object;
-                if (hit.userData?.node) {
-                    const slug = hit.userData.node.slug;
+                const slug = hits[0].object.userData?.subsystemSlug;
+                if (slug && this.subsystems[slug]) {
                     if (this.hoveredSlug !== slug) {
                         this.hoveredSlug = slug;
-                        this.updateOrbitHighlights();
-                        this.onHoverNode?.(hit.userData.node);
+                        this.onHoverNode?.(this.subsystems[slug].node);
                     }
                     dom.style.cursor = 'pointer';
-                    return;
-                }
-                if (hit.userData?.isSun) {
-                    dom.style.cursor = 'pointer';
-                    if (this.hoveredSlug !== 'sun') {
-                        this.hoveredSlug = 'sun';
-                        this.onHoverNode?.({ slug: 'sun', name: 'TriEdge Ventures Core', badge: 'Sun • Central Hub' });
-                    }
                     return;
                 }
             }
 
             if (this.hoveredSlug !== null) {
                 this.hoveredSlug = null;
-                this.updateOrbitHighlights();
                 this.onHoverNode?.(null);
             }
             dom.style.cursor = 'grab';
@@ -485,7 +682,7 @@ export class SolarSystemScene {
         this.onPointerUp = (e) => {
             const dx = e.clientX - this.pointerDownPos.x;
             const dy = e.clientY - this.pointerDownPos.y;
-            if (Math.hypot(dx, dy) > 6) return; // Was a drag, not a click
+            if (Math.hypot(dx, dy) > 6) return;
 
             const rect = dom.getBoundingClientRect();
             this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -493,14 +690,12 @@ export class SolarSystemScene {
 
             this.raycaster.setFromCamera(this.pointer, this.camera);
             const hits = this.raycaster.intersectObjects(this.clickableMeshes, false);
+
             if (hits.length > 0) {
-                const hit = hits[0].object;
-                if (hit.userData?.node) {
-                    this.focusPlanet(hit.userData.node.slug);
-                    this.onSelectNode?.(hit.userData.node);
-                } else if (hit.userData?.isSun) {
-                    this.resetCamera();
-                    this.onSelectNode?.(null);
+                const slug = hits[0].object.userData?.subsystemSlug;
+                if (slug && this.subsystems[slug]) {
+                    this.focusSubsystem(slug);
+                    this.onSelectNode?.(this.subsystems[slug].node);
                 }
             }
         };
@@ -510,58 +705,38 @@ export class SolarSystemScene {
         dom.addEventListener('pointerup', this.onPointerUp);
     }
 
-    updateOrbitHighlights() {
-        this.orbitLines.forEach((item) => {
-            const active = item.slug === this.selectedSlug || item.slug === this.hoveredSlug;
-            item.line.material.opacity = active ? 0.85 : 0.22;
-        });
-    }
-
-    focusPlanet(slug) {
+    focusSubsystem(slug) {
         this.selectedSlug = slug;
-        this.updateOrbitHighlights();
+        const sub = this.subsystems[slug];
+        if (!sub) return;
 
-        const targetPlanet = this.planets.find((p) => p.node.slug === slug);
-        if (!targetPlanet) return;
-
-        const worldPos = new THREE.Vector3();
-        targetPlanet.planetAnchor.getWorldPosition(worldPos);
-
-        const offsetDist = Math.max(7.5, targetPlanet.node.planet_size * 5.2);
-        const dir = worldPos.clone().normalize();
-        if (dir.lengthSq() === 0) dir.set(0, 0, 1);
-
-        const desiredCamPos = worldPos
-            .clone()
-            .add(dir.multiplyScalar(offsetDist))
-            .add(new THREE.Vector3(0, offsetDist * 0.45, 0));
+        const target = sub.anchorPos.clone();
+        target.y = Math.max(1.4, target.y - 1.2);
+        const endCam = target.clone().add(sub.cameraOffset);
 
         this.cameraTransition = {
             startCam: this.camera.position.clone(),
-            endCam: desiredCamPos,
+            endCam,
             startTarget: this.controls.target.clone(),
-            endTarget: worldPos.clone(),
+            endTarget: target,
             progress: 0,
-            trackSlug: slug,
         };
     }
 
     resetCamera() {
         this.selectedSlug = null;
-        this.updateOrbitHighlights();
         this.cameraTransition = {
             startCam: this.camera.position.clone(),
             endCam: this.defaultCamPos.clone(),
             startTarget: this.controls.target.clone(),
             endTarget: this.defaultTarget.clone(),
             progress: 0,
-            trackSlug: null,
         };
     }
 
     zoomBy(factor) {
         const offset = this.camera.position.clone().sub(this.controls.target);
-        const nextLen = THREE.MathUtils.clamp(offset.length() * factor, 9, 125);
+        const nextLen = THREE.MathUtils.clamp(offset.length() * factor, 7, 56);
         offset.setLength(nextLen);
         this.camera.position.copy(this.controls.target).add(offset);
     }
@@ -570,14 +745,10 @@ export class SolarSystemScene {
         this.isPlaying = playing;
     }
 
-    setSpeed(multiplier) {
-        this.speedMultiplier = multiplier;
-    }
-
-    setShowOrbits(visible) {
-        this.showOrbits = visible;
-        this.orbitLines.forEach((item) => {
-            item.line.visible = visible;
+    setShowFlow(visible) {
+        this.showFlow = visible;
+        this.flowParticles.forEach((p) => {
+            p.mesh.visible = visible;
         });
     }
 
@@ -590,102 +761,52 @@ export class SolarSystemScene {
         this.rafId = requestAnimationFrame(() => this.animate());
 
         const delta = Math.min(this.clock.getDelta(), 0.05);
+
         if (this.isPlaying) {
-            this.elapsedSimTime += delta * this.speedMultiplier;
-        }
+            this.fanRotors.forEach((fan) => {
+                fan.rotation.y += delta * 4.5;
+            });
 
-        // Rotate Sun & Asteroid Belt
-        if (this.sunMesh) {
-            this.sunMesh.rotation.y += delta * 0.18;
-            this.sunRing.rotation.z += delta * 0.25;
-        }
-        if (this.asteroidBelt && this.isPlaying) {
-            this.asteroidBelt.rotation.y += delta * 0.03 * this.speedMultiplier;
-        }
-        if (this.starfield) {
-            this.starfield.rotation.y += delta * 0.004;
-        }
-
-        // Update planets
-        const labels = [];
-        const width = this.container.clientWidth || 1;
-        const height = this.container.clientHeight || 1;
-
-        this.planets.forEach((p) => {
-            if (this.isPlaying) {
-                p.angle += delta * p.node.orbit_speed * this.speedMultiplier;
+            if (this.showFlow) {
+                const irradianceFactor = Math.max(0.25, Math.sin(THREE.MathUtils.clamp((this.solarHour - 6) / 12, 0.05, 0.95) * Math.PI));
+                this.flowParticles.forEach((p) => {
+                    p.t = (p.t + delta * p.speed * irradianceFactor) % 1;
+                    p.curve.getPointAt(p.t, p.mesh.position);
+                });
             }
-            const x = Math.cos(p.angle) * p.node.orbit_radius;
-            const z = Math.sin(p.angle) * p.node.orbit_radius;
-            p.planetAnchor.position.set(x, 0, z);
-            p.mesh.rotation.y += delta * 0.45;
+        }
 
-            p.moons.forEach((moon) => {
-                if (this.isPlaying) {
-                    moon.pivot.rotation.y += delta * moon.speed * this.speedMultiplier;
-                }
-            });
-
-            // Compute projected 2D coordinates for floating HTML labels
-            const worldPos = new THREE.Vector3();
-            p.planetAnchor.getWorldPosition(worldPos);
-            worldPos.y += p.node.planet_size + 0.7;
-
-            const projected = worldPos.clone().project(this.camera);
-            const isBehind = projected.z > 1;
-            const sx = (projected.x * 0.5 + 0.5) * width;
-            const sy = (-projected.y * 0.5 + 0.5) * height;
-            const inHeroBox = width >= 1024 ? (sx < 560 && sy < 330) : (sx < 430 && sy < 310);
-
-            labels.push({
-                slug: p.node.slug,
-                name: p.node.name,
-                celestial_name: p.node.celestial_name,
-                color: p.node.color_primary,
-                x: sx,
-                y: sy,
-                visible: !isBehind && !inHeroBox && sx > 60 && sx < width - 60 && sy > 52 && sy < height - 135,
-            });
-        });
-
-        // Smooth camera fly-to
         if (this.cameraTransition) {
-            this.cameraTransition.progress = Math.min(1, this.cameraTransition.progress + delta * 1.9);
+            this.cameraTransition.progress = Math.min(1, this.cameraTransition.progress + delta * 2.1);
             const t = 1 - Math.pow(1 - this.cameraTransition.progress, 3);
-
-            if (this.cameraTransition.trackSlug) {
-                const tracked = this.planets.find((p) => p.node.slug === this.cameraTransition.trackSlug);
-                if (tracked) {
-                    const liveWorld = new THREE.Vector3();
-                    tracked.planetAnchor.getWorldPosition(liveWorld);
-                    const deltaTarget = liveWorld.clone().sub(this.cameraTransition.endTarget);
-                    this.cameraTransition.endTarget.copy(liveWorld);
-                    this.cameraTransition.endCam.add(deltaTarget);
-                }
-            }
-
             this.camera.position.lerpVectors(this.cameraTransition.startCam, this.cameraTransition.endCam, t);
             this.controls.target.lerpVectors(this.cameraTransition.startTarget, this.cameraTransition.endTarget, t);
-
             if (this.cameraTransition.progress >= 1) {
                 this.cameraTransition = null;
-            }
-        } else if (this.selectedSlug && this.isPlaying) {
-            // Gently follow selected planet while it orbits
-            const tracked = this.planets.find((p) => p.node.slug === this.selectedSlug);
-            if (tracked) {
-                const liveWorld = new THREE.Vector3();
-                tracked.planetAnchor.getWorldPosition(liveWorld);
-                const moveDelta = liveWorld.clone().sub(this.controls.target);
-                this.controls.target.copy(liveWorld);
-                this.camera.position.add(moveDelta);
             }
         }
 
         this.controls.update();
         this.renderer.render(this.scene, this.camera);
 
+        // Project 2D callout labels for the 5 architectural subsystems
         if (this.onLabelsUpdate) {
+            const width = this.container.clientWidth || 1;
+            const height = this.container.clientHeight || 1;
+            const labels = Object.values(this.subsystems).map((sub) => {
+                const projected = sub.anchorPos.clone().project(this.camera);
+                const sx = (projected.x * 0.5 + 0.5) * width;
+                const sy = (-projected.y * 0.5 + 0.5) * height;
+                return {
+                    slug: sub.node.slug,
+                    name: sub.node.name,
+                    badge: sub.node.celestial_name,
+                    color: sub.node.color_primary,
+                    x: sx,
+                    y: sy,
+                    visible: projected.z < 1 && sx > 125 && sx < width - 125 && sy > 48 && sy < height - 55,
+                };
+            });
             this.onLabelsUpdate(labels);
         }
     }
