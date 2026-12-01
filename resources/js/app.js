@@ -1,4 +1,5 @@
 import Alpine from 'alpinejs';
+import { animate } from 'motion';
 import { initMotionUI } from './motion-fx';
 import { SolarSystemScene } from './solar-system';
 
@@ -14,6 +15,16 @@ document.addEventListener('alpine:init', () => {
         activeProductModal: null,
         mobileNavOpen: false,
         activeLeaderModal: null,
+        selectedScale: '100–500 kW',
+        scaleOptions: ['< 100 kW', '100–500 kW', '500 kW – 2 MW', '2 MW+ Utility'],
+        interestChips: [
+            { label: 'Solar EPC', value: 'Renewable Energy & Solar EPC' },
+            { label: 'LONGi PV', value: 'LONGi Solar PV Modules (615W / 620W)' },
+            { label: 'Haier & BESS', value: 'Haier Energy HS3P Inverters / Vestwoods BESS' },
+            { label: 'HiTHIUM BESS', value: 'HiTHIUM C&I BESS Storage' },
+            { label: 'Partnerships', value: 'Strategic Partnerships & Investment' },
+            { label: 'Oil & Gas', value: 'Oil & Gas / Energy Projects' },
+        ],
 
         // Live Hero Typing Animation state
         typedText: 'Built to Scale.',
@@ -92,6 +103,33 @@ document.addEventListener('alpine:init', () => {
             return this.products.filter((p) => p.category === this.activeCategory);
         },
 
+        observeProductCard(el, index = 0) {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(40px) scale(0.96)';
+
+            const io = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        io.unobserve(el);
+                        animate(
+                            el,
+                            { opacity: [0, 1], y: [40, 0], scale: [0.96, 1] },
+                            {
+                                duration: 0.72,
+                                delay: (index % 3) * 0.08,
+                                ease: [0.22, 1, 0.36, 1],
+                            }
+                        );
+                    });
+                },
+                { threshold: 0.05, rootMargin: '0px 0px -15px 0px' }
+            );
+
+            io.observe(el);
+        },
+
         requestProductQuote(product) {
             this.activeProductModal = null;
             if (product) {
@@ -132,6 +170,12 @@ document.addEventListener('alpine:init', () => {
 
             try {
                 const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+                const payload = {
+                    ...this.enquiry,
+                    message: this.selectedScale
+                        ? `[Scale: ${this.selectedScale}] ${this.enquiry.message}`
+                        : this.enquiry.message,
+                };
                 const response = await fetch('/api/enquiries', {
                     method: 'POST',
                     headers: {
@@ -139,7 +183,7 @@ document.addEventListener('alpine:init', () => {
                         Accept: 'application/json',
                         'X-CSRF-TOKEN': token,
                     },
-                    body: JSON.stringify(this.enquiry),
+                    body: JSON.stringify(payload),
                 });
 
                 const data = await response.json();

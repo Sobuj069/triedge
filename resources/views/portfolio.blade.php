@@ -105,12 +105,12 @@
                 </div>
             </div>
 
-            {{-- Sheer Transparent Hover Partner Bar --}}
-            <div data-hero-stagger class="transparent-banner-panel grid grid-cols-2 gap-3 rounded-2xl px-4 py-3 sm:gap-4 sm:px-5 sm:py-3.5 md:grid-cols-4">
+            {{-- Solid High-Contrast Partner Bar (Readable over 3D image on mobile & desktop) --}}
+            <div data-hero-stagger class="grid grid-cols-2 gap-3 rounded-2xl border border-slate-200/90 bg-white/96 px-4 py-3.5 shadow-lg backdrop-blur-md sm:gap-4 sm:px-6 sm:py-4 md:grid-cols-4">
                 @foreach($company['partners'] as $partner)
                     <div>
                         <div class="font-display text-xs font-bold text-slate-950 sm:text-sm">{{ $partner['name'] }}</div>
-                        <div class="text-[10px] font-medium text-slate-700 sm:text-[11px]">{{ $partner['role'] }}</div>
+                        <div class="text-[10px] font-medium text-slate-500 sm:text-[11px]">{{ $partner['role'] }}</div>
                     </div>
                 @endforeach
             </div>
@@ -142,8 +142,12 @@
             </div>
 
             <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                <template x-for="product in filteredProducts" :key="product.slug">
-                    <article data-tilt-card class="studio-card flex flex-col overflow-hidden rounded-[22px]">
+                <template x-for="(product, idx) in filteredProducts" :key="`${activeCategory}-${product.slug}`">
+                    <article
+                        x-init="observeProductCard($el, idx)"
+                        data-tilt-card
+                        class="studio-card flex flex-col overflow-hidden rounded-[22px]"
+                    >
                         <div class="studio-media-frame relative aspect-[4/3] w-full">
                             <img :src="product.image" :alt="product.name" loading="lazy" class="h-full w-full object-cover contrast-[1.03]">
                             <span class="absolute left-3.5 top-3.5 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-slate-900 shadow-sm" x-text="product.brand"></span>
@@ -190,18 +194,20 @@
                 </div>
             </div>
 
-            {{-- Banner 3: Bifacial Silicon & 6 Sectors --}}
-            <div data-reveal class="group relative min-h-[340px] overflow-hidden rounded-[22px] border border-slate-200 shadow-sm sm:h-[400px] sm:rounded-[28px]">
+            {{-- Banner 3: Clean High-Contrast Executive Six Pillars Banner --}}
+            <div data-reveal class="group relative overflow-hidden rounded-[22px] border border-slate-200 shadow-sm sm:rounded-[28px]">
                 <img src="{{ asset('images/solar/banner-solar-cells.jpg') }}" alt="Bifacial Solar Silicon Engineering" class="absolute inset-0 h-full w-full object-cover contrast-[1.06] transition duration-700 group-hover:scale-[1.03]">
-                <div class="relative flex min-h-[340px] items-end p-4 sm:h-full sm:p-8">
-                    <div class="transparent-banner-panel w-full max-w-xl rounded-2xl p-4 sm:p-6">
-                        <span class="inline-block rounded-full bg-white/75 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-amber-800 sm:text-[11px]">Integrated Platform</span>
-                        <h2 data-text-animate class="mt-1.5 font-display text-xl font-bold text-slate-950 drop-shadow-[0_1px_10px_rgba(255,255,255,0.95)] sm:text-2xl">Six Industrial Pillars</h2>
-                        <div class="mt-3 flex flex-wrap gap-1.5">
-                            @foreach($businessPillars as $pillar)
-                                <span class="rounded-full border border-white/70 bg-white/75 px-2.5 py-1 text-[10px] font-semibold text-slate-900 backdrop-blur-sm sm:px-3 sm:text-[11px]">{{ $pillar['title'] }}</span>
-                            @endforeach
-                        </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/72 to-slate-950/35"></div>
+                <div class="relative z-10 flex flex-col justify-end p-6 sm:p-10">
+                    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-400">Integrated Platform</span>
+                    <h2 data-text-animate class="mt-1.5 font-display text-2xl font-bold text-white sm:text-3xl">Six Industrial Pillars</h2>
+                    <div class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                        @foreach($businessPillars as $pillar)
+                            <div class="flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-md transition hover:bg-white/20">
+                                <span class="font-mono text-xs font-bold text-amber-400">{{ $pillar['number'] }}</span>
+                                <span class="text-xs font-semibold text-white sm:text-sm">{{ $pillar['title'] }}</span>
+                            </div>
+                        @endforeach
                     </div>
                 </div>
             </div>
@@ -280,57 +286,148 @@
         </div>
     </section>
 
-    {{-- Minimal Contact & Quote Studio --}}
-    <section id="contact" class="bg-white py-20">
+    {{-- Modern Architectural Contact & Project Quote Studio --}}
+    <section id="contact" class="bg-white py-16 sm:py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid gap-12 lg:grid-cols-12">
-                <div data-reveal class="lg:col-span-5">
-                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-amber-700">Contact</p>
-                    <h2 data-text-animate class="mt-2 font-display text-3xl font-bold text-slate-950 sm:text-4xl">Get a Solar Quote.</h2>
-                    <p class="mt-3 text-sm text-slate-500">{{ $company['address'] }}</p>
+            <div data-reveal class="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-[0_28px_70px_-32px_rgba(15,23,42,0.16)] sm:rounded-[32px]">
+                <div class="grid lg:grid-cols-12">
+                    {{-- Left Concierge Panel: Deep Architectural Navy --}}
+                    <div class="relative flex flex-col justify-between overflow-hidden bg-[#0b192c] p-7 text-white sm:p-10 lg:col-span-5">
+                        <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-amber-500/15 blur-3xl"></div>
+                        <div class="pointer-events-none absolute -bottom-20 -left-16 h-60 w-60 rounded-full bg-sky-400/10 blur-3xl"></div>
 
-                    <div class="mt-5 space-y-1.5 text-sm">
-                        <div>
-                            <a href="tel:{{ str_replace(' ', '', $company['phone']) }}" class="font-semibold text-slate-950 hover:text-amber-700">{{ $company['phone'] }}</a>
-                            <span class="mx-2 text-slate-300">•</span>
-                            <a href="tel:{{ str_replace([' ', '-'], '', $company['sales_phone']) }}" class="font-semibold text-slate-950 hover:text-amber-700">{{ $company['sales_phone'] }}</a>
+                        <div class="relative z-10">
+                            <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold text-amber-300">
+                                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                                Direct Engineering Desk • Dhaka
+                            </div>
+
+                            <h2 data-text-animate class="mt-5 font-display text-3xl font-bold leading-tight text-white sm:text-4xl">
+                                Get a Solar Quote.
+                            </h2>
+                            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                                Tell us your capacity or equipment needs — our engineering team responds with sizing &amp; pricing.
+                            </p>
+
+                            {{-- Interactive Quick Contact Tiles --}}
+                            <div class="mt-8 space-y-3">
+                                <a href="tel:{{ str_replace(' ', '', $company['phone']) }}" class="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-3.5 transition hover:border-amber-400/40 hover:bg-white/10">
+                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300">
+                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                    </span>
+                                    <div class="min-w-0">
+                                        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Corporate &amp; Solar Sales</div>
+                                        <div class="text-sm font-semibold text-white">{{ $company['phone'] }} • {{ $company['sales_phone'] }}</div>
+                                    </div>
+                                </a>
+
+                                <a href="mailto:{{ $company['email'] }}" class="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-3.5 transition hover:border-amber-400/40 hover:bg-white/10">
+                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-400/15 text-sky-300">
+                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                    </span>
+                                    <div class="min-w-0">
+                                        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Email</div>
+                                        <div class="truncate text-sm font-semibold text-white">{{ $company['email'] }}</div>
+                                    </div>
+                                </a>
+
+                                <a href="{{ $company['google_maps_query'] }}" target="_blank" rel="noopener" class="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-3.5 transition hover:border-amber-400/40 hover:bg-white/10">
+                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-300">
+                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                    </span>
+                                    <div class="min-w-0">
+                                        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Uttara HQ (5.0★ Maps)</div>
+                                        <div class="text-xs font-medium text-slate-200">{{ $company['address'] }}</div>
+                                    </div>
+                                </a>
+                            </div>
                         </div>
-                        <div>
-                            <a href="mailto:{{ $company['email'] }}" class="text-slate-600 hover:text-slate-950">{{ $company['email'] }}</a>
+
+                        <div class="relative z-10 mt-8 flex flex-wrap gap-2 border-t border-white/10 pt-5">
+                            <a href="{{ $company['facebook'] }}" target="_blank" rel="noopener" class="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-white hover:text-slate-950">Facebook ↗</a>
+                            <a href="{{ $company['linkedin_md'] }}" target="_blank" rel="noopener" class="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-white hover:text-slate-950">LinkedIn ↗</a>
                         </div>
                     </div>
 
-                    <div class="mt-6 flex flex-wrap gap-2">
-                        <a href="{{ $company['google_maps_query'] }}" target="_blank" rel="noopener" class="rounded-full border border-slate-200 px-4 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-900">Google Maps (5.0★)</a>
-                        <a href="{{ $company['facebook'] }}" target="_blank" rel="noopener" class="rounded-full border border-slate-200 px-4 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-900">Facebook</a>
-                        <a href="{{ $company['linkedin_md'] }}" target="_blank" rel="noopener" class="rounded-full border border-slate-200 px-4 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-900">LinkedIn</a>
+                    {{-- Right Interactive Form Panel --}}
+                    <div class="bg-white p-6 sm:p-10 lg:col-span-7">
+                        <div x-show="submitSuccess" x-transition x-cloak class="mb-5 flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-sm font-medium text-emerald-900">
+                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-xs text-white">✓</span>
+                            <span x-text="submitSuccess"></span>
+                        </div>
+                        <div x-show="submitErrors.general" x-transition x-cloak class="mb-5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800" x-text="submitErrors.general?.[0]"></div>
+
+                        <form x-on:submit.prevent="submitEnquiry()" class="space-y-6">
+                            {{-- Interactive Interest Chips --}}
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">1. Select Solution</label>
+                                <div class="mt-2.5 flex flex-wrap gap-2">
+                                    <template x-for="chip in interestChips" :key="chip.value">
+                                        <button
+                                            type="button"
+                                            x-on:click="enquiry.interest = chip.value"
+                                            :class="enquiry.interest === chip.value
+                                                ? 'border-slate-950 bg-slate-950 text-white shadow-sm'
+                                                : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-400 hover:bg-white'"
+                                            class="rounded-full border px-3.5 py-1.5 text-xs font-semibold transition"
+                                            x-text="chip.label"
+                                        ></button>
+                                    </template>
+                                </div>
+                            </div>
+
+                            {{-- Project Scale Selector --}}
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">2. Estimated Capacity</label>
+                                <div class="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                                    <template x-for="scale in scaleOptions" :key="scale">
+                                        <button
+                                            type="button"
+                                            x-on:click="selectedScale = scale"
+                                            :class="selectedScale === scale
+                                                ? 'border-amber-600 bg-amber-50 text-amber-900'
+                                                : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'"
+                                            class="rounded-xl border px-3 py-2 text-center text-xs font-semibold transition"
+                                            x-text="scale"
+                                        ></button>
+                                    </template>
+                                </div>
+                            </div>
+
+                            {{-- Clean Modern Inputs --}}
+                            <div class="space-y-3.5">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">3. Your Details</label>
+                                <div class="grid gap-3.5 sm:grid-cols-2">
+                                    <div>
+                                        <input type="text" x-model="enquiry.name" required placeholder="Full Name *" class="w-full rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 transition focus:border-slate-950 focus:bg-white focus:outline-none focus:ring-4 focus:ring-slate-950/5">
+                                        <p x-show="submitErrors.name" class="mt-1 text-xs text-rose-600" x-text="submitErrors.name?.[0]"></p>
+                                    </div>
+                                    <div>
+                                        <input type="email" x-model="enquiry.email" required placeholder="Work Email *" class="w-full rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 transition focus:border-slate-950 focus:bg-white focus:outline-none focus:ring-4 focus:ring-slate-950/5">
+                                        <p x-show="submitErrors.email" class="mt-1 text-xs text-rose-600" x-text="submitErrors.email?.[0]"></p>
+                                    </div>
+                                </div>
+                                <div class="grid gap-3.5 sm:grid-cols-2">
+                                    <input type="text" x-model="enquiry.company" placeholder="Company / Factory Name" class="w-full rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 transition focus:border-slate-950 focus:bg-white focus:outline-none focus:ring-4 focus:ring-slate-950/5">
+                                    <input type="text" x-model="enquiry.phone" placeholder="Phone / WhatsApp (+880...)" class="w-full rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 transition focus:border-slate-950 focus:bg-white focus:outline-none focus:ring-4 focus:ring-slate-950/5">
+                                </div>
+                                <div>
+                                    <textarea rows="3" x-model="enquiry.message" required placeholder="Brief project location, roof size, or specific LONGi / Haier model *" class="w-full rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 transition focus:border-slate-950 focus:bg-white focus:outline-none focus:ring-4 focus:ring-slate-950/5"></textarea>
+                                    <p x-show="submitErrors.message" class="mt-1 text-xs text-rose-600" x-text="submitErrors.message?.[0]"></p>
+                                </div>
+                            </div>
+
+                            <button
+                                type="submit"
+                                :disabled="submitting"
+                                class="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-950 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-amber-600 disabled:opacity-60"
+                            >
+                                <span x-show="!submitting">Send Project Brief</span>
+                                <span x-show="!submitting" class="transition-transform group-hover:translate-x-1">→</span>
+                                <span x-show="submitting" x-cloak>Submitting...</span>
+                            </button>
+                        </form>
                     </div>
-                </div>
-
-                <div data-reveal class="rounded-[26px] border border-slate-200 bg-[#fafafa] p-7 sm:p-8 lg:col-span-7">
-                    <div x-show="submitSuccess" x-transition x-cloak class="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800" x-text="submitSuccess"></div>
-                    <div x-show="submitErrors.general" x-transition x-cloak class="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800" x-text="submitErrors.general?.[0]"></div>
-
-                    <form x-on:submit.prevent="submitEnquiry()" class="space-y-4">
-                        <div class="grid gap-4 sm:grid-cols-2">
-                            <input type="text" x-model="enquiry.name" required placeholder="Your Name *" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-slate-950 focus:outline-none">
-                            <input type="email" x-model="enquiry.email" required placeholder="Email Address *" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-slate-950 focus:outline-none">
-                        </div>
-                        <div class="grid gap-4 sm:grid-cols-2">
-                            <input type="text" x-model="enquiry.company" placeholder="Company" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-slate-950 focus:outline-none">
-                            <input type="text" x-model="enquiry.phone" placeholder="Phone (+880...)" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-slate-950 focus:outline-none">
-                        </div>
-                        <select x-model="enquiry.interest" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-slate-950 focus:outline-none">
-                            @foreach($company['enquiry_interests'] as $interest)
-                                <option value="{{ $interest }}">{{ $interest }}</option>
-                            @endforeach
-                        </select>
-                        <textarea rows="3" x-model="enquiry.message" required placeholder="Project capacity (kW/MW), location, or product model *" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-slate-950 focus:outline-none"></textarea>
-                        <button type="submit" :disabled="submitting" class="w-full rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-amber-600 disabled:opacity-60">
-                            <span x-show="!submitting">Send Enquiry</span>
-                            <span x-show="submitting" x-cloak>Sending...</span>
-                        </button>
-                    </form>
                 </div>
             </div>
         </div>
