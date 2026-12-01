@@ -280,8 +280,8 @@
                     </div>
                 </div>
 
-                {{-- Crisp Pure-White Editorial Hairline Grid (No floating AI glass boxes) --}}
-                <div class="grid divide-y divide-slate-200 bg-white sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-3">
+                {{-- Crisp Pure-White Editorial Hairline Grid (2 columns per row on mobile, 3 on desktop) --}}
+                <div class="grid grid-cols-2 bg-white lg:grid-cols-3">
                     @php
                         $shortNotes = [
                             '01' => 'Crude, refined petroleum & LNG/LPG',
@@ -295,20 +295,20 @@
                     @foreach($businessPillars as $idx => $pillar)
                         <a
                             href="#contact"
-                            class="group/item flex items-start justify-between gap-4 border-slate-200 p-6 transition-colors hover:bg-slate-50/90 sm:border-b sm:border-r sm:p-7"
+                            class="group/item flex items-start justify-between gap-2 border-b border-r border-slate-200 p-4 transition-colors hover:bg-slate-50/90 sm:gap-4 sm:p-6 lg:p-7"
                         >
-                            <div>
-                                <div class="font-mono text-xs font-semibold text-slate-400 transition-colors group-hover/item:text-amber-700">
+                            <div class="min-w-0">
+                                <div class="font-mono text-[11px] font-semibold text-slate-400 transition-colors group-hover/item:text-amber-700 sm:text-xs">
                                     {{ $pillar['number'] }}
                                 </div>
-                                <h3 class="mt-2 font-display text-base font-bold text-slate-950">
+                                <h3 class="mt-1.5 font-display text-sm font-bold leading-snug text-slate-950 sm:mt-2 sm:text-base">
                                     {{ $pillar['title'] }}
                                 </h3>
-                                <p class="mt-1 text-xs text-slate-500">
+                                <p class="mt-1 text-[11px] leading-snug text-slate-500 sm:text-xs">
                                     {{ $shortNotes[$pillar['number']] ?? $pillar['tag'] }}
                                 </p>
                             </div>
-                            <span class="mt-1 text-sm text-slate-300 transition-all group-hover/item:translate-x-1 group-hover/item:text-slate-900">→</span>
+                            <span class="mt-0.5 hidden shrink-0 text-sm text-slate-300 transition-all group-hover/item:translate-x-1 group-hover/item:text-slate-900 sm:inline">→</span>
                         </a>
                     @endforeach
                 </div>
