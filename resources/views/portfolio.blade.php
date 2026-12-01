@@ -356,66 +356,71 @@
         </div>
     </section>
 
-    {{-- Modern Architectural Contact & Project Quote Studio --}}
+    {{-- Clean Light Architectural Contact, Embedded Google Map & Project Quote Studio --}}
     <section id="contact" class="bg-white py-16 sm:py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div data-reveal class="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-[0_28px_70px_-32px_rgba(15,23,42,0.16)] sm:rounded-[32px]">
+            <div data-reveal class="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-[0_24px_60px_-30px_rgba(15,23,42,0.12)] sm:rounded-[32px]">
                 <div class="grid lg:grid-cols-12">
-                    {{-- Left Concierge Panel: Deep Architectural Navy --}}
-                    <div class="relative flex flex-col justify-between overflow-hidden bg-[#0b192c] p-7 text-white sm:p-10 lg:col-span-5">
-                        <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-amber-500/15 blur-3xl"></div>
-                        <div class="pointer-events-none absolute -bottom-20 -left-16 h-60 w-60 rounded-full bg-sky-400/10 blur-3xl"></div>
+                    {{-- Left Panel: Clean Simple Light Surface + Live Google Map --}}
+                    <div class="flex flex-col justify-between border-b border-slate-200 bg-[#f8f9fb] p-6 sm:p-10 lg:col-span-5 lg:border-b-0 lg:border-r">
+                        <div>
+                            <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-semibold text-slate-700">
+                                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                Uttara HQ • Dhaka-1230
+                            </span>
 
-                        <div class="relative z-10">
-                            <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold text-amber-300">
-                                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                                Direct Engineering Desk • Dhaka
-                            </div>
-
-                            <h2 data-text-animate class="mt-5 font-display text-3xl font-bold leading-tight text-white sm:text-4xl">
+                            <h2 data-text-animate class="mt-4 font-display text-3xl font-bold leading-tight text-slate-950 sm:text-4xl">
                                 Get a Solar Quote.
                             </h2>
-                            <p class="mt-3 text-sm leading-relaxed text-slate-300">
-                                Tell us your capacity or equipment needs — our engineering team responds with sizing &amp; pricing.
+                            <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+                                Share your facility capacity or equipment needs — our Dhaka engineering desk responds promptly.
                             </p>
 
-                            {{-- Interactive Quick Contact Tiles --}}
-                            <div class="mt-8 space-y-3">
-                                <a href="tel:{{ str_replace(' ', '', $company['phone']) }}" class="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-3.5 transition hover:border-amber-400/40 hover:bg-white/10">
-                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300">
+                            {{-- Simple Clean Contact Rows --}}
+                            <div class="mt-6 space-y-2.5">
+                                <a href="tel:{{ str_replace(' ', '', $company['phone']) }}" class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-3.5 transition hover:border-slate-300">
+                                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
                                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
                                     </span>
                                     <div class="min-w-0">
                                         <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Corporate &amp; Solar Sales</div>
-                                        <div class="text-sm font-semibold text-white">{{ $company['phone'] }} • {{ $company['sales_phone'] }}</div>
+                                        <div class="text-xs font-semibold text-slate-900 sm:text-sm">{{ $company['phone'] }} • {{ $company['sales_phone'] }}</div>
                                     </div>
                                 </a>
 
-                                <a href="mailto:{{ $company['email'] }}" class="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-3.5 transition hover:border-amber-400/40 hover:bg-white/10">
-                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-400/15 text-sky-300">
+                                <a href="mailto:{{ $company['email'] }}" class="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-3.5 transition hover:border-slate-300">
+                                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
                                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                                     </span>
                                     <div class="min-w-0">
                                         <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Email</div>
-                                        <div class="truncate text-sm font-semibold text-white">{{ $company['email'] }}</div>
-                                    </div>
-                                </a>
-
-                                <a href="{{ $company['google_maps_query'] }}" target="_blank" rel="noopener" class="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-3.5 transition hover:border-amber-400/40 hover:bg-white/10">
-                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-300">
-                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                                    </span>
-                                    <div class="min-w-0">
-                                        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Uttara HQ (5.0★ Maps)</div>
-                                        <div class="text-xs font-medium text-slate-200">{{ $company['address'] }}</div>
+                                        <div class="truncate text-xs font-semibold text-slate-900 sm:text-sm">{{ $company['email'] }}</div>
                                     </div>
                                 </a>
                             </div>
+
+                            {{-- Embedded Interactive Google Map for TriEdge Ventures Uttara HQ --}}
+                            <div class="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+                                <iframe
+                                    title="TriEdge Ventures Ltd. Location Map - Uttara, Dhaka"
+                                    src="https://maps.google.com/maps?q=TriEdge%20Ventures%20House%205%20Road%20No%2020%20Sector%203%20Uttara%20Dhaka%201230&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                                    class="h-48 w-full border-0 sm:h-52"
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    allowfullscreen
+                                ></iframe>
+                                <div class="flex items-center justify-between gap-2 border-t border-slate-100 px-3.5 py-2.5 text-xs">
+                                    <span class="truncate font-medium text-slate-600">House # 5, Road # 20, Sector # 03, Uttara</span>
+                                    <a href="{{ $company['google_maps_query'] }}" target="_blank" rel="noopener" class="shrink-0 font-semibold text-amber-700 hover:underline">
+                                        Directions ↗
+                                    </a>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="relative z-10 mt-8 flex flex-wrap gap-2 border-t border-white/10 pt-5">
-                            <a href="{{ $company['facebook'] }}" target="_blank" rel="noopener" class="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-white hover:text-slate-950">Facebook ↗</a>
-                            <a href="{{ $company['linkedin_md'] }}" target="_blank" rel="noopener" class="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-white hover:text-slate-950">LinkedIn ↗</a>
+                        <div class="mt-5 flex flex-wrap gap-2 pt-2">
+                            <a href="{{ $company['facebook'] }}" target="_blank" rel="noopener" class="rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-900 hover:text-slate-950">Facebook ↗</a>
+                            <a href="{{ $company['linkedin_md'] }}" target="_blank" rel="noopener" class="rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-900 hover:text-slate-950">LinkedIn ↗</a>
                         </div>
                     </div>
 
@@ -561,21 +566,96 @@
         </div>
     </div>
 
-    {{-- Minimal Footer --}}
-    <footer class="border-t border-slate-100 bg-white py-10">
-        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
-            <div class="flex items-center gap-2.5">
-                <img src="{{ asset('images/logo.png') }}" alt="TriEdge Logo" class="h-7 w-auto object-contain">
-                <span class="font-display font-bold text-slate-950">{{ $company['name'] }}</span>
+    {{-- Full Executive Corporate Footer --}}
+    <footer class="border-t border-slate-200 bg-[#f8f9fb] pt-16 pb-10">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+                {{-- Brand & Mission Column --}}
+                <div class="lg:col-span-4">
+                    <a href="#hero" class="flex items-center gap-3">
+                        <img src="{{ asset('images/logo.png') }}" alt="TriEdge Logo" class="h-11 w-auto object-contain">
+                        <div class="leading-tight">
+                            <div class="font-display text-base font-bold text-slate-950">{{ $company['name'] }}</div>
+                            <div class="text-[11px] font-medium text-slate-500">{{ $company['tagline'] }}</div>
+                        </div>
+                    </a>
+
+                    <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-600">
+                        Integrated Energy, Solar EPC, BESS &amp; Industrial Development Platform connecting global OEM technology with Bangladesh's clean energy transition.
+                    </p>
+
+                    <div class="mt-5 flex flex-wrap gap-2">
+                        <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-semibold text-slate-700">SREDA Approved</span>
+                        <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-semibold text-slate-700">BREB Partner</span>
+                        <span class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-800">5.0★ Uttara HQ</span>
+                    </div>
+
+                    <div class="mt-6 flex items-center gap-2.5">
+                        <a href="{{ $company['facebook'] }}" target="_blank" rel="noopener" class="rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-900 hover:text-slate-950">
+                            Facebook
+                        </a>
+                        <a href="{{ $company['linkedin_md'] }}" target="_blank" rel="noopener" class="rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-900 hover:text-slate-950">
+                            LinkedIn
+                        </a>
+                        <a href="{{ $company['website'] }}" target="_blank" rel="noopener" class="rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-900 hover:text-slate-950">
+                            Official Site
+                        </a>
+                    </div>
+                </div>
+
+                {{-- Solar Products Column --}}
+                <div class="lg:col-span-3">
+                    <h3 class="text-xs font-bold uppercase tracking-[0.16em] text-slate-900">Solar Hardware</h3>
+                    <ul class="mt-4 space-y-2.5 text-sm text-slate-600">
+                        <li><a href="#products" class="transition hover:text-slate-950">LONGi Hi-MO 7 (620W Bifacial)</a></li>
+                        <li><a href="#products" class="transition hover:text-slate-950">LONGi 615W PV Module</a></li>
+                        <li><a href="#products" class="transition hover:text-slate-950">Haier Energy HS3P Inverters</a></li>
+                        <li><a href="#products" class="transition hover:text-slate-950">Haier Vestwoods L Series BESS</a></li>
+                        <li><a href="#products" class="transition hover:text-slate-950">HiTHIUM C&amp;I Energy Storage</a></li>
+                        <li><a href="#products" class="transition hover:text-slate-950">VFD, DC Cables &amp; IoT SCADA</a></li>
+                    </ul>
+                </div>
+
+                {{-- Business Platform Column --}}
+                <div class="lg:col-span-2">
+                    <h3 class="text-xs font-bold uppercase tracking-[0.16em] text-slate-900">Platform</h3>
+                    <ul class="mt-4 space-y-2.5 text-sm text-slate-600">
+                        <li><a href="#solutions" class="transition hover:text-slate-950">Rooftop Solar EPC</a></li>
+                        <li><a href="#solutions" class="transition hover:text-slate-950">C&amp;I Energy Storage</a></li>
+                        <li><a href="#solar-twin" class="transition hover:text-slate-950">3D Solar Plant Model</a></li>
+                        <li><a href="#leadership" class="transition hover:text-slate-950">Executive Leadership</a></li>
+                        <li><a href="#contact" class="transition hover:text-slate-950">Request Project Quote</a></li>
+                    </ul>
+                </div>
+
+                {{-- Corporate Office Column --}}
+                <div class="lg:col-span-3">
+                    <h3 class="text-xs font-bold uppercase tracking-[0.16em] text-slate-900">Corporate Office</h3>
+                    <div class="mt-4 space-y-3 text-sm text-slate-600">
+                        <p class="leading-relaxed">{{ $company['address'] }}</p>
+                        <div>
+                            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Phone</div>
+                            <a href="tel:{{ str_replace(' ', '', $company['phone']) }}" class="block font-semibold text-slate-900 hover:text-amber-700">{{ $company['phone'] }}</a>
+                            <a href="tel:{{ str_replace([' ', '-'], '', $company['sales_phone']) }}" class="block text-xs text-slate-600 hover:text-amber-700">Solar Sales: {{ $company['sales_phone'] }}</a>
+                        </div>
+                        <div>
+                            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Email</div>
+                            <a href="mailto:{{ $company['email'] }}" class="block hover:text-slate-950">{{ $company['email'] }}</a>
+                            <a href="mailto:{{ $company['md_email'] }}" class="block text-xs text-slate-500 hover:text-slate-950">{{ $company['md_email'] }}</a>
+                        </div>
+                        <div class="text-xs text-slate-500">Sun – Thu • 9:30 AM – 6:00 PM (BST)</div>
+                    </div>
+                </div>
             </div>
-            <div class="flex flex-wrap items-center gap-6">
-                <a href="#products" class="hover:text-slate-950">Products</a>
-                <a href="#solutions" class="hover:text-slate-950">Solutions</a>
-                <a href="#solar-twin" class="hover:text-slate-950">3D Model</a>
-                <a href="{{ $company['facebook'] }}" target="_blank" rel="noopener" class="hover:text-slate-950">Facebook</a>
-                <a href="{{ $company['linkedin_md'] }}" target="_blank" rel="noopener" class="hover:text-slate-950">LinkedIn</a>
+
+            {{-- Bottom Copyright Bar --}}
+            <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row">
+                <div>&copy; {{ date('Y') }} {{ $company['name'] }} All rights reserved.</div>
+                <div class="flex items-center gap-6">
+                    <span>Partnership Before Projects • 2035 Vision</span>
+                    <a href="#hero" class="font-semibold text-slate-800 transition hover:text-amber-700">Back to top ↑</a>
+                </div>
             </div>
-            <div>&copy; {{ date('Y') }} {{ $company['name'] }}</div>
         </div>
     </footer>
 </body>
