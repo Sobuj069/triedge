@@ -24,7 +24,19 @@ class PortfolioController extends Controller
     private function buildPortfolioPayload(): array
     {
         $nodes = SolarNode::query()->orderBy('sort_order')->get();
-        $products = Product::query()->orderBy('sort_order')->get();
+        $imageMap = [
+            'longi-himo7-620w' => '/images/solar/product-panel.jpg',
+            'longi-615w-pv' => '/images/solar/product-panel.jpg',
+            'haier-hs3p-inverter' => '/images/solar/product-inverter.jpg',
+            'haier-real-inverter' => '/images/solar/product-inverter.jpg',
+            'haier-vestwoods-l-battery' => '/images/solar/product-bess.jpg',
+            'hithium-ci-bess' => '/images/solar/product-bess.jpg',
+            'bos-vfd-cables-iot' => '/images/solar/product-bos.jpg',
+        ];
+        $products = Product::query()->orderBy('sort_order')->get()->map(function ($product) use ($imageMap) {
+            $product->image = $imageMap[$product->slug] ?? '/images/solar/hero-solar-plant.jpg';
+            return $product;
+        });
         $leaders = Leader::query()->orderBy('sort_order')->get();
         $roadmap = RoadmapPhase::query()->orderBy('sort_order')->get();
 

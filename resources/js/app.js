@@ -1,4 +1,5 @@
 import Alpine from 'alpinejs';
+import { initMotionUI } from './motion-fx';
 import { SolarSystemScene } from './solar-system';
 
 window.Alpine = Alpine;
@@ -47,6 +48,8 @@ document.addEventListener('alpine:init', () => {
             this.selectedNode = this.nodes[0] || null;
 
             this.$nextTick(() => {
+                initMotionUI();
+
                 const container = this.$refs.solarCanvas;
                 if (!container) return;
 
@@ -71,8 +74,7 @@ document.addEventListener('alpine:init', () => {
         },
 
         get productCategories() {
-            const cats = ['All', ...new Set(this.products.map((p) => p.category))];
-            return cats;
+            return ['All', ...new Set(this.products.map((p) => p.category))];
         },
 
         get filteredProducts() {
@@ -184,7 +186,7 @@ document.addEventListener('alpine:init', () => {
                 } else {
                     this.enquiry.interest = 'Renewable Energy & Solar EPC';
                 }
-                this.enquiry.message = `Hello TriEdge Ventures team, please share pricing, technical datasheet, and lead time for ${product.name} (${product.model_code}).`;
+                this.enquiry.message = `Hello TriEdge Ventures team, please share pricing and datasheet for ${product.name} (${product.model_code}).`;
             }
             document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
         },
