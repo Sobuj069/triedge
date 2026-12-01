@@ -1,0 +1,381 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Leader;
+use App\Models\RoadmapPhase;
+use App\Models\SolarNode;
+use Illuminate\Database\Seeder;
+
+class PortfolioSeeder extends Seeder
+{
+    public function run(): void
+    {
+        SolarNode::query()->delete();
+        Leader::query()->delete();
+        RoadmapPhase::query()->delete();
+
+        $nodes = [
+            [
+                'slug' => 'energy-oil-gas',
+                'name' => 'Energy & Oil & Gas',
+                'celestial_name' => 'Ignis I',
+                'badge' => 'Conventional & Strategic Energy',
+                'section_anchor' => '#platform',
+                'orbit_radius' => 11.0,
+                'orbit_speed' => 0.42,
+                'planet_size' => 1.05,
+                'orbit_inclination' => 0.04,
+                'initial_angle' => 0.5,
+                'color_primary' => '#f97316',
+                'color_secondary' => '#7c2d12',
+                'emissive_color' => '#ea580c',
+                'planet_style' => 'volcanic',
+                'has_rings' => false,
+                'moons_count' => 0,
+                'summary' => 'Strengthening national energy security through strategic sourcing, crude oil, refined petroleum products, LNG & LPG opportunities, and trusted NOC/IOC partnerships.',
+                'highlights' => [
+                    'Strategic crude oil & refined petroleum sourcing',
+                    'LNG & LPG supply chain development',
+                    'NOC & IOC institutional partnerships',
+                    'Energy security & commercial reliability',
+                ],
+                'metrics' => [
+                    ['label' => 'Focus', 'value' => 'Crude, LNG & LPG'],
+                    ['label' => 'Alliances', 'value' => 'NOC / IOC'],
+                    ['label' => 'Horizon', 'value' => 'Long-Term Supply'],
+                ],
+                'sort_order' => 1,
+            ],
+            [
+                'slug' => 'renewable-energy',
+                'name' => 'Renewable Energy & BESS',
+                'celestial_name' => 'Helios II',
+                'badge' => 'Clean Energy Transition',
+                'section_anchor' => '#platform',
+                'orbit_radius' => 15.5,
+                'orbit_speed' => 0.33,
+                'planet_size' => 1.45,
+                'orbit_inclination' => -0.03,
+                'initial_angle' => 2.1,
+                'color_primary' => '#facc15',
+                'color_secondary' => '#0ea5e9',
+                'emissive_color' => '#eab308',
+                'planet_style' => 'solar_gold',
+                'has_rings' => true,
+                'moons_count' => 1,
+                'summary' => 'Utility-scale solar, Commercial & Industrial (C&I) rooftop solar, and Battery Energy Storage Systems (BESS) — backed by exclusive partnerships with global leaders LONGi and Haier Energy, and SREDA/BREB approvals.',
+                'highlights' => [
+                    'Exclusive partnerships with LONGi & Haier Energy',
+                    'SREDA & BREB approved rooftop solar provider',
+                    'Utility-scale & C&I solar power systems',
+                    'Lithium-ion Battery Energy Storage Systems (BESS)',
+                ],
+                'metrics' => [
+                    ['label' => 'Partners', 'value' => 'LONGi & Haier'],
+                    ['label' => 'Approvals', 'value' => 'SREDA / BREB'],
+                    ['label' => 'Target 2030', 'value' => '20% Clean Mix'],
+                ],
+                'sort_order' => 2,
+            ],
+            [
+                'slug' => 'solar-epc-solutions',
+                'name' => 'Solar EPC Solutions',
+                'celestial_name' => 'Solara III',
+                'badge' => 'Execution & Engineering',
+                'section_anchor' => '#platform',
+                'orbit_radius' => 20.5,
+                'orbit_speed' => 0.27,
+                'planet_size' => 1.55,
+                'orbit_inclination' => 0.02,
+                'initial_angle' => 3.9,
+                'color_primary' => '#38bdf8',
+                'color_secondary' => '#10b981',
+                'emissive_color' => '#0284c7',
+                'planet_style' => 'terrestrial',
+                'has_rings' => false,
+                'moons_count' => 1,
+                'summary' => 'Delivering world-class engineering excellence across complete Engineering, Procurement, Construction (EPC), Project Management, and Operations & Maintenance (O&M) for industrial and commercial solar assets.',
+                'highlights' => [
+                    'Turnkey Engineering, Procurement & Construction (EPC)',
+                    'Industry 4.0 & Lean Six Sigma execution standards',
+                    'NEBOSH-aligned HSE & site safety governance',
+                    'Full lifecycle O&M & yield optimization',
+                ],
+                'metrics' => [
+                    ['label' => 'Scope', 'value' => 'End-to-End EPC'],
+                    ['label' => 'Standards', 'value' => 'Lean & NEBOSH'],
+                    ['label' => 'Support', 'value' => '24/7 O&M'],
+                ],
+                'sort_order' => 3,
+            ],
+            [
+                'slug' => 'infrastructure-industry',
+                'name' => 'Infrastructure & Industry',
+                'celestial_name' => 'Ares IV',
+                'badge' => 'National Development',
+                'section_anchor' => '#platform',
+                'orbit_radius' => 25.8,
+                'orbit_speed' => 0.21,
+                'planet_size' => 1.28,
+                'orbit_inclination' => -0.04,
+                'initial_angle' => 5.3,
+                'color_primary' => '#fb7185',
+                'color_secondary' => '#9f1239',
+                'emissive_color' => '#e11d48',
+                'planet_style' => 'crystalline',
+                'has_rings' => false,
+                'moons_count' => 2,
+                'summary' => 'Building resilient foundations for Bangladesh’s economic transformation through industrial facility planning, logistics hubs, economic zones, and sustainable engineering execution.',
+                'highlights' => [
+                    'Industrial facility planning & multi-site execution',
+                    'Logistics hubs & economic zone infrastructure',
+                    'Sustainable industrial engineering & ESG compliance',
+                    'Manufacturing & operational transformation',
+                ],
+                'metrics' => [
+                    ['label' => 'Domain', 'value' => 'Economic Zones'],
+                    ['label' => 'Capability', 'value' => 'Industrial Hubs'],
+                    ['label' => 'Discipline', 'value' => 'ESG Aligned'],
+                ],
+                'sort_order' => 4,
+            ],
+            [
+                'slug' => 'international-trade-procurement',
+                'name' => 'International Trade & Procurement',
+                'celestial_name' => 'Jove V',
+                'badge' => 'Global Supply Networks',
+                'section_anchor' => '#platform',
+                'orbit_radius' => 31.5,
+                'orbit_speed' => 0.16,
+                'planet_size' => 1.95,
+                'orbit_inclination' => 0.03,
+                'initial_angle' => 1.2,
+                'color_primary' => '#d97706',
+                'color_secondary' => '#fef3c7',
+                'emissive_color' => '#b45309',
+                'planet_style' => 'gas_giant',
+                'has_rings' => false,
+                'moons_count' => 2,
+                'summary' => 'Connecting global supply chains with local industrial opportunity through global vendor development, multimodal logistics coordination, customs clearance, and international trade facilitation.',
+                'highlights' => [
+                    'Global vendor qualification & Tier-1 OEM sourcing',
+                    'Multimodal freight & cross-border logistics (Asia, Europe, NA)',
+                    'Customs clearance & turnkey import management',
+                    'Industrial & solar hardware wholesale supply',
+                ],
+                'metrics' => [
+                    ['label' => 'Corridors', 'value' => 'Asia • EU • NA'],
+                    ['label' => 'Logistics', 'value' => 'Multimodal'],
+                    ['label' => 'Model', 'value' => 'Global Sourcing'],
+                ],
+                'sort_order' => 5,
+            ],
+            [
+                'slug' => 'strategic-partnerships-investment',
+                'name' => 'Strategic Partnerships & Investment',
+                'celestial_name' => 'Kronos VI',
+                'badge' => 'Collaborative Growth',
+                'section_anchor' => '#platform',
+                'orbit_radius' => 38.0,
+                'orbit_speed' => 0.12,
+                'planet_size' => 1.75,
+                'orbit_inclination' => -0.05,
+                'initial_angle' => 3.1,
+                'color_primary' => '#fcd34d',
+                'color_secondary' => '#a16207',
+                'emissive_color' => '#d97706',
+                'planet_style' => 'ringed',
+                'has_rings' => true,
+                'moons_count' => 2,
+                'summary' => 'Our core philosophy — "Partnership Before Projects" — driving joint ventures, strategic alliances, institutional collaboration, and responsible investment facilitation.',
+                'highlights' => [
+                    'Joint ventures & cross-border strategic alliances',
+                    'Institutional & financial partner collaboration',
+                    'Transparent corporate governance & ethics',
+                    'Long-term commercially sustainable value creation',
+                ],
+                'metrics' => [
+                    ['label' => 'Ethos', 'value' => 'Partnership 1st'],
+                    ['label' => 'Pillars', 'value' => '3P Framework'],
+                    ['label' => 'Governance', 'value' => 'Global Standards'],
+                ],
+                'sort_order' => 6,
+            ],
+            [
+                'slug' => 'leadership-constellation',
+                'name' => 'Executive Leadership',
+                'celestial_name' => 'Astra VII',
+                'badge' => 'Vision & Execution',
+                'section_anchor' => '#leadership',
+                'orbit_radius' => 44.5,
+                'orbit_speed' => 0.09,
+                'planet_size' => 1.4,
+                'orbit_inclination' => 0.06,
+                'initial_angle' => 4.7,
+                'color_primary' => '#22d3ee',
+                'color_secondary' => '#0f172a',
+                'emissive_color' => '#06b6d4',
+                'planet_style' => 'ice_giant',
+                'has_rings' => true,
+                'moons_count' => 3,
+                'summary' => 'Steered by Chairman Shaikh Md. Ruhul Amin, Managing Director Provas Chandra Das (22+ years multinational manufacturing leadership at Coats), and Director Vojon Kumar Saha.',
+                'highlights' => [
+                    'Shaikh Md. Ruhul Amin — Chairman (Governance & Global Logistics)',
+                    'Provas Chandra Das — Managing Director (B.Sc. EEE, MBA, Coats Alumni)',
+                    'Vojon Kumar Saha — Director (Industrial Manufacturing & Economics)',
+                    'Combined multi-decade industrial, financial & logistics mastery',
+                ],
+                'metrics' => [
+                    ['label' => 'Leadership', 'value' => '3 Principals'],
+                    ['label' => 'MD Tenure', 'value' => '22+ Years'],
+                    ['label' => 'Workforce Led', 'value' => '1,800+ Staff'],
+                ],
+                'sort_order' => 7,
+            ],
+            [
+                'slug' => 'bangladesh-2035-horizon',
+                'name' => 'Why Bangladesh & 2035 Roadmap',
+                'celestial_name' => 'Horizon VIII',
+                'badge' => 'Macro Growth & 2035 Vision',
+                'section_anchor' => '#roadmap',
+                'orbit_radius' => 50.5,
+                'orbit_speed' => 0.07,
+                'planet_size' => 1.5,
+                'orbit_inclination' => -0.02,
+                'initial_angle' => 0.1,
+                'color_primary' => '#818cf8',
+                'color_secondary' => '#312e81',
+                'emissive_color' => '#4f46e5',
+                'planet_style' => 'tech_grid',
+                'has_rings' => false,
+                'moons_count' => 3,
+                'summary' => 'Gateway to 3B+ Indo-Pacific consumers: 175.7M population, $50B+ merchandise exports, and 20% clean energy target by 2030 — executed across our 2025–2035 three-phase roadmap.',
+                'highlights' => [
+                    'Phase I (2025–2027): Foundation & Renewable/EPC Alliances',
+                    'Phase II (2028–2030): Energy & Infrastructure Platform Expansion',
+                    'Phase III (2031–2035): South Asia Regional Strategic Positioning',
+                    '175.7M Population • $50B+ Exports • 20% Clean Energy by 2030',
+                ],
+                'metrics' => [
+                    ['label' => 'Population', 'value' => '175.7M (2025)'],
+                    ['label' => 'Exports', 'value' => '$50B+'],
+                    ['label' => 'Roadmap', 'value' => '2025 – 2035'],
+                ],
+                'sort_order' => 8,
+            ],
+        ];
+
+        foreach ($nodes as $node) {
+            SolarNode::create($node);
+        }
+
+        $leaders = [
+            [
+                'slug' => 'shaikh-md-ruhul-amin',
+                'name' => 'Shaikh Md. Ruhul Amin',
+                'role' => 'Chairman',
+                'designation_badge' => 'Chairman & Governance',
+                'photo' => '/images/chairman.jpg',
+                'email' => 'ruhul.amin@triedge-ventures.com',
+                'linkedin_url' => null,
+                'education' => 'B.A. & M.A. in History',
+                'experience_highlight' => 'Chairman of Sandton Ltd., Director of Swift Freight International (Est. 1999), President of Dhaka Women’s College',
+                'bio' => 'Mr. Shaikh Md. Ruhul Amin serves as Chairman of TriEdge Ventures Ltd., combining academic depth, institutional governance, and diversified business leadership. Beyond TriEdge, he is Chairman of Sandton Ltd., Proprietor of RSB International (customs clearance & freight forwarding), and Director of Swift Freight International — an international multimodal logistics company operating across Asia, Europe, and North America since 1999. He also serves as President of Dhaka Women’s College and is a member of Uttara Club Limited.',
+                'highlights' => [
+                    'Chairman, TriEdge Ventures Ltd. & Sandton Ltd.',
+                    'Director, Swift Freight International (Global Multimodal Logistics since 1999)',
+                    'President, Dhaka Women’s College & Member, Uttara Club Limited',
+                    'Cross-border cargo & customs governance across Asia, Europe & North America',
+                ],
+                'sort_order' => 1,
+            ],
+            [
+                'slug' => 'provas-chandra-das',
+                'name' => 'Provas Chandra Das',
+                'role' => 'Managing Director',
+                'designation_badge' => 'Executive Management',
+                'photo' => '/images/md.jpg',
+                'email' => 'provas.das@triedge-ventures.com',
+                'linkedin_url' => 'https://www.linkedin.com/in/provas-das/',
+                'education' => 'B.Sc. in Electrical & Electronics Engineering • MBA (Finance)',
+                'experience_highlight' => '22+ Years Multinational Leadership • Former Manufacturing Director at Coats (1,800+ employees)',
+                'bio' => 'Mr. Provas Chandra Das is the Managing Director of TriEdge Ventures Ltd., bringing over 22 years of progressive leadership experience in multinational industrial and manufacturing environments, notably holding senior leadership and Manufacturing Director roles with British multinational Coats, leading multi-site operations of over 1,800 employees. He specializes in end-to-end manufacturing management, Lean Six Sigma productivity, Industry 4.0 digital transformation, and ESG integration — including an international strategic engineering advisory assignment in Thailand.',
+                'highlights' => [
+                    '22+ years senior multinational leadership (Former Manufacturing Director, Coats)',
+                    'Managed large-scale multi-site operations with 1,800+ workforce',
+                    'B.Sc. in Electrical & Electronics Engineering & MBA in Finance',
+                    'Certified in Lean Six Sigma & NEBOSH International Health & Safety',
+                    'International engineering restructuring advisory experience in Thailand',
+                ],
+                'sort_order' => 2,
+            ],
+            [
+                'slug' => 'vojon-kumar-saha',
+                'name' => 'Vojon Kumar Saha',
+                'role' => 'Director',
+                'designation_badge' => 'Executive Management',
+                'photo' => '/images/director.jpg',
+                'email' => 'saha@triedge-ventures.com',
+                'linkedin_url' => null,
+                'education' => 'B.S.S. & M.S.S. in Economics',
+                'experience_highlight' => 'Founder & Managing Director, R.B. Packaging & Printers Ltd. • Member of BGAPMEA',
+                'bio' => 'Mr. Vojon Kumar Saha serves as Director of TriEdge Ventures Ltd., bringing a strong entrepreneurial foundation in apparel accessories, packaging manufacturing, and end-to-end supply chain operations. He is the Founder and Managing Director of R.B. Packaging & Printers Ltd., holds BSS and MSS degrees in Economics, and is an active member of BGAPMEA as well as Army Golf Club (Dhaka Cantonment), Uttara Club Limited, and Dhaka Boat Club Limited.',
+                'highlights' => [
+                    'Founder & MD, R.B. Packaging & Printers Ltd.',
+                    'BSS & MSS in Economics — strategic & financial governance',
+                    'Active Member of BGAPMEA export manufacturing ecosystem',
+                    'Member: Army Golf Club, Uttara Club Ltd. & Dhaka Boat Club Ltd.',
+                ],
+                'sort_order' => 3,
+            ],
+        ];
+
+        foreach ($leaders as $leader) {
+            Leader::create($leader);
+        }
+
+        $phases = [
+            [
+                'phase_label' => 'Phase I',
+                'timeframe' => '2025 – 2027',
+                'title' => 'Foundation & Partnership Development',
+                'milestone_badge' => 'Foundation Milestone',
+                'points' => [
+                    'Strengthen corporate foundation and governance framework.',
+                    'Build relationships with global energy companies and EPC leaders.',
+                    'Establish strategic alliances for Renewable Energy and Solar EPC (LONGi, Haier Energy, SREDA & BREB).',
+                ],
+                'sort_order' => 1,
+            ],
+            [
+                'phase_label' => 'Phase II',
+                'timeframe' => '2028 – 2030',
+                'title' => 'Platform Expansion',
+                'milestone_badge' => 'Expansion Milestone',
+                'points' => [
+                    'Expand participation in energy and infrastructure initiatives across Bangladesh.',
+                    'Facilitate larger strategic partnerships, C&I solar, BESS, and industrial developments.',
+                    'Broaden international supplier, OEM, and institutional investor networks.',
+                ],
+                'sort_order' => 2,
+            ],
+            [
+                'phase_label' => 'Phase III',
+                'timeframe' => '2031 – 2035',
+                'title' => 'Sustainable Growth & Regional Positioning',
+                'milestone_badge' => 'Leadership Milestone',
+                'points' => [
+                    'Establish TriEdge Ventures as a recognized strategic partner across South Asia.',
+                    'Deepen collaboration with governments, multilateral agencies, and financial institutions.',
+                    'Scale cross-border renewable energy & industrial collaboration beyond Bangladesh.',
+                ],
+                'sort_order' => 3,
+            ],
+        ];
+
+        foreach ($phases as $phase) {
+            RoadmapPhase::create($phase);
+        }
+    }
+}
