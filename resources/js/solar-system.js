@@ -101,7 +101,7 @@ export class SolarSystemScene {
         this.scene.background = new THREE.Color(0xffffff);
 
         this.camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 180);
-        this.camera.position.set(16.5, 10.5, 18.5);
+        this.applyResponsiveCamera(width);
 
         this.renderer = new THREE.WebGLRenderer({
             antialias: true,
@@ -113,6 +113,7 @@ export class SolarSystemScene {
         this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
         this.renderer.toneMappingExposure = 1.08;
+        this.renderer.domElement.style.touchAction = 'pan-y';
         this.container.appendChild(this.renderer.domElement);
 
         // Studio PMREM reflection environment for realistic glass & aluminum sheen
@@ -144,12 +145,23 @@ export class SolarSystemScene {
             const w = this.container.clientWidth || window.innerWidth;
             const h = this.container.clientHeight || 560;
             this.camera.aspect = w / h;
+            this.applyResponsiveCamera(w);
             this.camera.updateProjectionMatrix();
             this.renderer.setSize(w, h);
         };
         window.addEventListener('resize', this.onResize);
 
         this.animate();
+    }
+
+    applyResponsiveCamera(width) {
+        if (width < 640) {
+            this.camera.position.set(24.5, 14.5, 27.5);
+        } else if (width < 1024) {
+            this.camera.position.set(20.0, 12.2, 22.0);
+        } else {
+            this.camera.position.set(16.5, 10.5, 18.5);
+        }
     }
 
     buildLights() {

@@ -20,18 +20,18 @@
     {{-- Motion Scroll Progress Hairline --}}
     <div data-motion-progress class="fixed left-0 top-0 z-50 h-[2.5px] w-full origin-left scale-x-0 bg-amber-600"></div>
 
-    {{-- Crisp White Header with Clear TriEdge Logo (No dark box hiding navy triangle!) --}}
+    {{-- Crisp White Header with Clear TriEdge Logo --}}
     <header class="sticky top-0 z-40 border-b border-slate-100 bg-white/95 backdrop-blur-xl">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-            <a href="#hero" class="flex items-center gap-3">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 sm:py-3 lg:px-8">
+            <a href="#hero" class="flex items-center gap-2.5 sm:gap-3">
                 <img
                     src="{{ asset('images/logo.png') }}"
                     alt="TriEdge Ventures Logo"
-                    class="h-11 w-auto object-contain"
+                    class="h-9 w-auto object-contain sm:h-11"
                 >
                 <div class="leading-tight">
-                    <span class="font-display text-base font-bold text-slate-950">TriEdge Ventures Ltd.</span>
-                    <span class="block text-[11px] font-medium text-slate-500">Built to Perform. Built to Scale.</span>
+                    <span class="font-display text-sm font-bold text-slate-950 sm:text-base">TriEdge Ventures Ltd.</span>
+                    <span class="block text-[10px] font-medium text-slate-500 sm:text-[11px]">Built to Perform. Built to Scale.</span>
                 </div>
             </a>
 
@@ -52,25 +52,28 @@
                 x-on:click="mobileNavOpen = !mobileNavOpen"
                 aria-label="Toggle Menu"
             >
-                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg x-show="!mobileNavOpen" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+                <svg x-show="mobileNavOpen" x-cloak class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
                 </svg>
             </button>
         </div>
 
-        <div x-show="mobileNavOpen" x-transition x-cloak class="border-t border-slate-100 bg-white px-4 py-4 lg:hidden">
-            <div class="flex flex-col gap-3 text-sm font-medium text-slate-700">
-                <a href="#products" x-on:click="mobileNavOpen = false">Products</a>
-                <a href="#solutions" x-on:click="mobileNavOpen = false">Solutions</a>
-                <a href="#solar-twin" x-on:click="mobileNavOpen = false">3D Model</a>
-                <a href="#leadership" x-on:click="mobileNavOpen = false">Leadership</a>
-                <a href="#contact" x-on:click="mobileNavOpen = false" class="font-semibold text-slate-950">Get Quote</a>
+        <div x-show="mobileNavOpen" x-transition x-cloak class="border-t border-slate-100 bg-white px-4 py-4 shadow-lg lg:hidden">
+            <div class="flex flex-col gap-1 text-sm font-medium text-slate-700">
+                <a href="#products" x-on:click="mobileNavOpen = false" class="rounded-xl px-3 py-2.5 hover:bg-slate-50">Products</a>
+                <a href="#solutions" x-on:click="mobileNavOpen = false" class="rounded-xl px-3 py-2.5 hover:bg-slate-50">Solutions</a>
+                <a href="#solar-twin" x-on:click="mobileNavOpen = false" class="rounded-xl px-3 py-2.5 hover:bg-slate-50">3D Model</a>
+                <a href="#leadership" x-on:click="mobileNavOpen = false" class="rounded-xl px-3 py-2.5 hover:bg-slate-50">Leadership</a>
+                <a href="#contact" x-on:click="mobileNavOpen = false" class="mt-2 rounded-full bg-slate-950 px-5 py-2.5 text-center text-xs font-semibold text-white">Get Quote</a>
             </div>
         </div>
     </header>
 
-    {{-- Full-Bleed Vivid 3D Architectural Solar Banner Hero (No foggy washout!) --}}
-    <section id="hero" class="relative h-[86vh] min-h-[600px] w-full overflow-hidden bg-slate-100">
+    {{-- Full-Bleed Vivid 3D Architectural Solar Banner Hero --}}
+    <section id="hero" class="relative min-h-[640px] w-full overflow-hidden bg-slate-100 sm:h-[86vh] sm:min-h-[600px]">
         <img
             data-hero-parallax
             src="{{ asset('images/solar/hero-solar-plant.jpg') }}"
@@ -78,36 +81,36 @@
             class="absolute inset-0 h-full w-full object-cover object-center contrast-[1.06] saturate-[1.1]"
         >
 
-        <div class="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-between px-4 py-10 sm:px-6 lg:px-8">
-            <div class="transparent-banner-panel my-auto max-w-lg rounded-[28px] p-7 sm:p-8">
-                <p data-hero-stagger class="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-700">
+        <div class="relative z-10 mx-auto flex min-h-[640px] max-w-7xl flex-col justify-between gap-6 px-4 py-8 sm:h-full sm:min-h-0 sm:px-6 sm:py-10 lg:px-8">
+            <div class="transparent-banner-panel my-auto w-full max-w-lg rounded-[24px] p-5 sm:rounded-[28px] sm:p-8">
+                <p data-hero-stagger class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-700 sm:text-[11px]">
                     SREDA &amp; BREB Approved • Dhaka
                 </p>
-                <h1 data-hero-stagger class="mt-2.5 font-display text-4xl font-bold leading-[1.08] text-slate-950 drop-shadow-[0_1px_12px_rgba(255,255,255,0.9)] sm:text-5xl">
+                <h1 data-hero-stagger class="mt-2 font-display text-[2rem] font-bold leading-[1.1] text-slate-950 drop-shadow-[0_1px_12px_rgba(255,255,255,0.95)] sm:text-5xl">
                     Solar Power.<br>
-                    <span class="inline-flex items-baseline min-h-[1.15em]">
+                    <span class="inline-flex min-h-[1.18em] items-baseline">
                         <span x-text="typedText">Built to Scale.</span><span class="typing-cursor" aria-hidden="true"></span>
                     </span>
                 </h1>
-                <p data-hero-stagger class="mt-3 text-sm font-medium text-slate-800 drop-shadow-[0_1px_8px_rgba(255,255,255,0.95)]">
+                <p data-hero-stagger class="mt-2.5 text-xs font-medium text-slate-800 drop-shadow-[0_1px_8px_rgba(255,255,255,0.95)] sm:mt-3 sm:text-sm">
                     C&amp;I Solar EPC, LONGi PV &amp; Haier Energy BESS.
                 </p>
-                <div data-hero-stagger class="mt-6 flex flex-wrap gap-2.5">
-                    <a href="#products" class="rounded-full bg-slate-950 px-6 py-2.5 text-xs font-semibold text-white transition hover:bg-amber-600 sm:text-sm">
+                <div data-hero-stagger class="mt-5 flex flex-wrap gap-2.5 sm:mt-6">
+                    <a href="#products" class="rounded-full bg-slate-950 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-amber-600 sm:px-6 sm:text-sm">
                         Explore Products
                     </a>
-                    <a href="#solar-twin" class="rounded-full border border-slate-900/20 bg-white/50 px-6 py-2.5 text-xs font-semibold text-slate-950 backdrop-blur-md transition hover:bg-white sm:text-sm">
+                    <a href="#solar-twin" class="rounded-full border border-slate-900/20 bg-white/55 px-5 py-2.5 text-xs font-semibold text-slate-950 backdrop-blur-md transition hover:bg-white sm:px-6 sm:text-sm">
                         View 3D Model
                     </a>
                 </div>
             </div>
 
             {{-- Sheer Transparent Hover Partner Bar --}}
-            <div data-hero-stagger class="transparent-banner-panel grid grid-cols-2 gap-4 rounded-2xl px-5 py-3.5 md:grid-cols-4">
+            <div data-hero-stagger class="transparent-banner-panel grid grid-cols-2 gap-3 rounded-2xl px-4 py-3 sm:gap-4 sm:px-5 sm:py-3.5 md:grid-cols-4">
                 @foreach($company['partners'] as $partner)
                     <div>
-                        <div class="font-display text-sm font-bold text-slate-950">{{ $partner['name'] }}</div>
-                        <div class="text-[11px] font-medium text-slate-700">{{ $partner['role'] }}</div>
+                        <div class="font-display text-xs font-bold text-slate-950 sm:text-sm">{{ $partner['name'] }}</div>
+                        <div class="text-[10px] font-medium text-slate-700 sm:text-[11px]">{{ $partner['role'] }}</div>
                     </div>
                 @endforeach
             </div>
@@ -115,15 +118,15 @@
     </section>
 
     {{-- Visual-First 3D Studio Products Gallery --}}
-    <section id="products" class="bg-white py-20">
+    <section id="products" class="bg-white py-14 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div data-reveal class="flex flex-wrap items-end justify-between gap-4">
+            <div data-reveal class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
                 <div>
                     <p class="text-xs font-bold uppercase tracking-[0.18em] text-amber-700">Products</p>
-                    <h2 data-text-animate class="mt-1 font-display text-3xl font-bold text-slate-950 sm:text-4xl">Solar Hardware</h2>
+                    <h2 data-text-animate class="mt-1 font-display text-2xl font-bold text-slate-950 sm:text-4xl">Solar Hardware</h2>
                 </div>
 
-                <div class="flex flex-wrap gap-2">
+                <div class="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
                     <template x-for="cat in productCategories" :key="cat">
                         <button
                             type="button"
@@ -131,7 +134,7 @@
                             :class="activeCategory === cat
                                 ? 'bg-slate-950 text-white border-slate-950'
                                 : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'"
-                            class="rounded-full border px-4 py-1.5 text-xs font-semibold transition"
+                            class="shrink-0 rounded-full border px-4 py-1.5 text-xs font-semibold transition"
                             x-text="cat"
                         ></button>
                     </template>
@@ -163,82 +166,84 @@
         </div>
     </section>
 
-    {{-- Full-Width Vivid Panoramic Banners (Zero foggy whitewash over images!) --}}
-    <section id="solutions" class="space-y-8 bg-[#fafafa] py-16 sm:py-20">
-        <div class="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
+    {{-- Full-Width Vivid Panoramic Banners --}}
+    <section id="solutions" class="space-y-6 bg-[#fafafa] py-14 sm:space-y-8 sm:py-20">
+        <div class="mx-auto max-w-7xl space-y-6 px-4 sm:space-y-8 sm:px-6 lg:px-8">
 
             {{-- Banner 1: Rooftop Solar EPC --}}
-            <div data-reveal class="group relative h-[380px] overflow-hidden rounded-[28px] border border-slate-200 shadow-sm sm:h-[460px]">
+            <div data-reveal class="group relative h-[320px] overflow-hidden rounded-[22px] border border-slate-200 shadow-sm sm:h-[460px] sm:rounded-[28px]">
                 <img src="{{ asset('images/solar/showcase-rooftop.jpg') }}" alt="Commercial Rooftop Solar EPC" class="h-full w-full object-cover contrast-[1.05] saturate-[1.08] transition duration-700 group-hover:scale-[1.03]">
-                <div class="transparent-banner-panel absolute bottom-6 left-6 max-w-sm rounded-2xl p-6 sm:bottom-8 sm:left-8">
-                    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-700">Turnkey EPC</span>
-                    <h2 data-text-animate class="mt-1 font-display text-2xl font-bold text-slate-950 drop-shadow-[0_1px_10px_rgba(255,255,255,0.9)] sm:text-3xl">Rooftop Solar EPC</h2>
-                    <a href="#contact" class="mt-4 inline-block rounded-full bg-slate-950 px-5 py-2 text-xs font-semibold text-white transition hover:bg-amber-600">Book Site Audit</a>
+                <div class="transparent-banner-panel absolute inset-x-4 bottom-4 rounded-2xl p-4 sm:inset-x-auto sm:bottom-8 sm:left-8 sm:max-w-sm sm:p-6">
+                    <span class="inline-block rounded-full bg-white/75 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-amber-800 sm:text-[11px]">Turnkey EPC</span>
+                    <h2 data-text-animate class="mt-1.5 font-display text-xl font-bold text-slate-950 drop-shadow-[0_1px_10px_rgba(255,255,255,0.95)] sm:text-3xl">Rooftop Solar EPC</h2>
+                    <a href="#contact" class="mt-3 inline-block rounded-full bg-slate-950 px-5 py-2 text-xs font-semibold text-white transition hover:bg-amber-600 sm:mt-4">Book Site Audit</a>
                 </div>
             </div>
 
             {{-- Banner 2: C&I Energy Storage --}}
-            <div data-reveal class="group relative h-[380px] overflow-hidden rounded-[28px] border border-slate-200 shadow-sm sm:h-[460px]">
+            <div data-reveal class="group relative h-[320px] overflow-hidden rounded-[22px] border border-slate-200 shadow-sm sm:h-[460px] sm:rounded-[28px]">
                 <img src="{{ asset('images/solar/product-bess.jpg') }}" alt="C&I Battery Energy Storage System" class="h-full w-full object-cover contrast-[1.05] saturate-[1.08] transition duration-700 group-hover:scale-[1.03]">
-                <div class="transparent-banner-panel absolute bottom-6 right-6 max-w-sm rounded-2xl p-6 sm:bottom-8 sm:right-8">
-                    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700">Haier Energy &amp; HiTHIUM</span>
-                    <h2 data-text-animate class="mt-1 font-display text-2xl font-bold text-slate-950 drop-shadow-[0_1px_10px_rgba(255,255,255,0.9)] sm:text-3xl">C&amp;I Energy Storage</h2>
-                    <a href="#products" class="mt-4 inline-block rounded-full bg-slate-950 px-5 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700">View BESS Models</a>
+                <div class="transparent-banner-panel absolute inset-x-4 bottom-4 rounded-2xl p-4 sm:inset-x-auto sm:bottom-8 sm:right-8 sm:max-w-sm sm:p-6">
+                    <span class="inline-block rounded-full bg-white/75 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-800 sm:text-[11px]">Haier Energy &amp; HiTHIUM</span>
+                    <h2 data-text-animate class="mt-1.5 font-display text-xl font-bold text-slate-950 drop-shadow-[0_1px_10px_rgba(255,255,255,0.95)] sm:text-3xl">C&amp;I Energy Storage</h2>
+                    <a href="#products" class="mt-3 inline-block rounded-full bg-slate-950 px-5 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700 sm:mt-4">View BESS Models</a>
                 </div>
             </div>
 
             {{-- Banner 3: Bifacial Silicon & 6 Sectors --}}
-            <div data-reveal class="group relative h-[340px] overflow-hidden rounded-[28px] border border-slate-200 shadow-sm sm:h-[400px]">
-                <img src="{{ asset('images/solar/banner-solar-cells.jpg') }}" alt="Bifacial Solar Silicon Engineering" class="h-full w-full object-cover contrast-[1.06] transition duration-700 group-hover:scale-[1.03]">
-                <div class="transparent-banner-panel absolute bottom-6 left-6 max-w-xl rounded-2xl p-6 sm:bottom-8 sm:left-8">
-                    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-700">Integrated Platform</span>
-                    <h2 data-text-animate class="mt-1 font-display text-2xl font-bold text-slate-950 drop-shadow-[0_1px_10px_rgba(255,255,255,0.9)]">Six Industrial Pillars</h2>
-                    <div class="mt-3 flex flex-wrap gap-1.5">
-                        @foreach($businessPillars as $pillar)
-                            <span class="rounded-full border border-white/70 bg-white/60 px-3 py-1 text-[11px] font-semibold text-slate-900 backdrop-blur-sm">{{ $pillar['title'] }}</span>
-                        @endforeach
+            <div data-reveal class="group relative min-h-[340px] overflow-hidden rounded-[22px] border border-slate-200 shadow-sm sm:h-[400px] sm:rounded-[28px]">
+                <img src="{{ asset('images/solar/banner-solar-cells.jpg') }}" alt="Bifacial Solar Silicon Engineering" class="absolute inset-0 h-full w-full object-cover contrast-[1.06] transition duration-700 group-hover:scale-[1.03]">
+                <div class="relative flex min-h-[340px] items-end p-4 sm:h-full sm:p-8">
+                    <div class="transparent-banner-panel w-full max-w-xl rounded-2xl p-4 sm:p-6">
+                        <span class="inline-block rounded-full bg-white/75 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-amber-800 sm:text-[11px]">Integrated Platform</span>
+                        <h2 data-text-animate class="mt-1.5 font-display text-xl font-bold text-slate-950 drop-shadow-[0_1px_10px_rgba(255,255,255,0.95)] sm:text-2xl">Six Industrial Pillars</h2>
+                        <div class="mt-3 flex flex-wrap gap-1.5">
+                            @foreach($businessPillars as $pillar)
+                                <span class="rounded-full border border-white/70 bg-white/75 px-2.5 py-1 text-[10px] font-semibold text-slate-900 backdrop-blur-sm sm:px-3 sm:text-[11px]">{{ $pillar['title'] }}</span>
+                            @endforeach
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    {{-- Pure, Clean, Animated Real 3D Solar Plant Model (Zero clutter, zero fake AI telemetry!) --}}
-    <section id="solar-twin" class="bg-white py-20">
+    {{-- Pure, Clean, Animated Real 3D Solar Plant Model --}}
+    <section id="solar-twin" class="bg-white py-14 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div data-reveal class="flex flex-wrap items-end justify-between gap-4">
+            <div data-reveal class="flex flex-wrap items-end justify-between gap-2">
                 <div>
                     <p class="text-xs font-bold uppercase tracking-[0.18em] text-amber-700">Interactive 3D Model</p>
-                    <h2 data-text-animate class="mt-1 font-display text-3xl font-bold text-slate-950 sm:text-4xl">3D Solar Plant</h2>
+                    <h2 data-text-animate class="mt-1 font-display text-2xl font-bold text-slate-950 sm:text-4xl">3D Solar Plant</h2>
                 </div>
                 <span class="text-xs font-medium text-slate-400">Drag to rotate 360°</span>
             </div>
 
-            <div data-reveal class="mt-4 h-[460px] w-full cursor-grab active:cursor-grabbing sm:h-[580px]">
+            <div data-reveal class="mt-2 h-[340px] w-full cursor-grab active:cursor-grabbing sm:mt-4 sm:h-[560px]">
                 <div x-ref="solarCanvas" class="h-full w-full"></div>
             </div>
         </div>
     </section>
 
-    {{-- Leadership Portrait Gallery --}}
-    <section id="leadership" class="border-t border-slate-100 bg-[#fafafa] py-20">
+    {{-- Leadership Portrait Gallery & Animated Number Counters --}}
+    <section id="leadership" class="border-t border-slate-100 bg-[#fafafa] py-14 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div data-reveal class="flex flex-wrap items-end justify-between gap-4">
+            <div data-reveal class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                 <div>
                     <p class="text-xs font-bold uppercase tracking-[0.18em] text-amber-700">Leadership</p>
-                    <h2 data-text-animate class="mt-1 font-display text-3xl font-bold text-slate-950 sm:text-4xl">Executive Team</h2>
+                    <h2 data-text-animate class="mt-1 font-display text-2xl font-bold text-slate-950 sm:text-4xl">Executive Team</h2>
                 </div>
-                <div class="grid grid-cols-2 gap-6 sm:grid-cols-4">
+                <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
                     @foreach($company['bangladesh_stats'] as $stat)
-                        <div class="text-left sm:text-right">
-                            <div class="font-display text-xl font-bold text-slate-950">{{ $stat['value'] }}</div>
-                            <div class="text-[11px] text-slate-500">{{ $stat['label'] }}</div>
+                        <div class="rounded-2xl border border-slate-200/70 bg-white px-4 py-3 lg:border-0 lg:bg-transparent lg:p-0 lg:text-right">
+                            <div data-count-up="{{ $stat['value'] }}" class="font-display text-2xl font-bold text-slate-950 sm:text-3xl">{{ $stat['value'] }}</div>
+                            <div class="text-[11px] font-medium text-slate-500">{{ $stat['label'] }}</div>
                         </div>
                     @endforeach
                 </div>
             </div>
 
-            <div data-reveal-group class="mt-10 grid gap-7 md:grid-cols-3">
+            <div data-reveal-group class="mt-8 grid gap-6 sm:mt-10 md:grid-cols-3 md:gap-7">
                 @php
                     $leaderCrop = [
                         'shaikh-md-ruhul-amin' => 'object-[52%_64%]',
@@ -247,8 +252,8 @@
                     ];
                 @endphp
                 @foreach($leaders as $leader)
-                    <article data-reveal-item data-tilt-card class="studio-card overflow-hidden rounded-[24px]">
-                        <div class="studio-media-frame h-80 w-full">
+                    <article data-reveal-item data-tilt-card class="studio-card overflow-hidden rounded-[22px] sm:rounded-[24px]">
+                        <div class="studio-media-frame h-72 w-full sm:h-80">
                             <img
                                 src="{{ asset(ltrim($leader->photo, '/')) }}"
                                 alt="{{ $leader->name }}"

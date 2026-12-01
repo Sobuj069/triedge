@@ -2,39 +2,56 @@ import { animate, scroll, stagger } from 'motion';
 
 const EASE_SPRING = [0.22, 1, 0.36, 1];
 
+/**
+ * Parses a formatted stat string like "175.7M", "$50B+", "~41%", "20%"
+ * into { prefix, target, decimals, suffix }.
+ */
+function parseStatValue(raw) {
+    const match = String(raw).trim().match(/^([^0-9.-]*)([0-9]+(?:\.[0-9]+)?)(.*)$/);
+    if (!match) return null;
+    const [, prefix, numStr, suffix] = match;
+    const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
+    return {
+        prefix,
+        target: parseFloat(numStr),
+        decimals,
+        suffix,
+    };
+}
+
 export function initMotionUI() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;
     }
 
-    // 1. Top reading scroll progress bar
+    // 1. Top scroll progress bar
     const progressBar = document.querySelector('[data-motion-progress]');
     if (progressBar) {
         scroll(animate(progressBar, { scaleX: [0, 1] }, { ease: 'linear' }));
     }
 
-    // 2. Crisp hero stagger entrance
+    // 2. Hero stagger entrance
     const heroItems = document.querySelectorAll('[data-hero-stagger]');
     if (heroItems.length > 0) {
         animate(
             heroItems,
-            { opacity: [0, 1], y: [32, 0] },
+            { opacity: [0, 1], y: [28, 0] },
             {
-                duration: 0.9,
-                delay: stagger(0.1),
+                duration: 0.85,
+                delay: stagger(0.09),
                 ease: EASE_SPRING,
             }
         );
     }
 
-    // 3. Smooth scroll-linked parallax on hero 3D solar banner
+    // 3. Scroll-linked parallax on hero 3D solar banner
     const heroMedia = document.querySelector('[data-hero-parallax]');
     const heroSection = document.querySelector('#hero');
     if (heroMedia && heroSection) {
         scroll(
             animate(heroMedia, {
-                y: [0, 56],
-                scale: [1, 1.07],
+                y: [0, 48],
+                scale: [1, 1.06],
             }),
             {
                 target: heroSection,
@@ -43,27 +60,27 @@ export function initMotionUI() {
         );
     }
 
-    // 4. Reliable IntersectionObserver + Motion reveals for sections & banners
+    // 4. Reliable IntersectionObserver + Motion reveals (mobile & desktop safe)
     const revealEls = document.querySelectorAll('[data-reveal]');
-    const io = new IntersectionObserver(
+    const revealIo = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
                 if (!entry.isIntersecting) return;
                 const el = entry.target;
-                io.unobserve(el);
+                revealIo.unobserve(el);
                 animate(
                     el,
-                    { opacity: [0, 1], y: [36, 0], scale: [0.985, 1] },
-                    { duration: 0.78, ease: EASE_SPRING }
+                    { opacity: [0, 1], y: [30, 0], scale: [0.985, 1] },
+                    { duration: 0.72, ease: EASE_SPRING }
                 );
             });
         },
-        { threshold: 0.12 }
+        { threshold: 0.01, rootMargin: '0px 0px -15px 0px' }
     );
 
     revealEls.forEach((el) => {
         el.style.opacity = '0';
-        io.observe(el);
+        revealIo.observe(el);
     });
 
     // 5. Masked word-by-word text reveal animation
@@ -79,11 +96,11 @@ export function initMotionUI() {
                 animate(
                     inners,
                     { y: ['105%', '0%'], opacity: [0, 1] },
-                    { duration: 0.72, delay: stagger(0.07), ease: EASE_SPRING }
+                    { duration: 0.68, delay: stagger(0.065), ease: EASE_SPRING }
                 );
             });
         },
-        { threshold: 0.15 }
+        { threshold: 0.01, rootMargin: '0px 0px -10px 0px' }
     );
 
     textEls.forEach((el) => {
@@ -99,7 +116,44 @@ export function initMotionUI() {
         textIo.observe(el);
     });
 
-    // 6. Staggered reveal for card groups
+    // 6. Smooth Number Count-Up Animation (175.7M, $50B+, ~41%, 20%)
+    const counterEls = document.querySelectorAll('[data-count-up]');
+    const counterIo = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                counterIo.unobserve(el);
+
+                const parsed = parseStatValue(el.dataset.countUp || el.textContent);
+                if (!parsed) return;
+
+                animate(0, parsed.target, {
+                    duration: 1.45,
+                    ease: EASE_SPRING,
+                    onUpdate: (latest) => {
+                        const formatted =
+                            parsed.decimals > 0
+                                ? latest.toFixed(parsed.decimals)
+                                : Math.round(latest).toString();
+                        el.textContent = `${parsed.prefix}${formatted}${parsed.suffix}`;
+                    },
+                });
+            });
+        },
+        { threshold: 0.05 }
+    );
+
+    counterEls.forEach((el) => {
+        const parsed = parseStatValue(el.dataset.countUp || el.textContent);
+        if (parsed) {
+            const zeroStr = parsed.decimals > 0 ? (0).toFixed(parsed.decimals) : '0';
+            el.textContent = `${parsed.prefix}${zeroStr}${parsed.suffix}`;
+        }
+        counterIo.observe(el);
+    });
+
+    // 7. Staggered reveal for card groups
     const groupIo = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
@@ -110,12 +164,12 @@ export function initMotionUI() {
                 if (!items.length) return;
                 animate(
                     items,
-                    { opacity: [0, 1], y: [32, 0] },
-                    { duration: 0.72, delay: stagger(0.09), ease: EASE_SPRING }
+                    { opacity: [0, 1], y: [28, 0] },
+                    { duration: 0.68, delay: stagger(0.08), ease: EASE_SPRING }
                 );
             });
         },
-        { threshold: 0.1 }
+        { threshold: 0.01, rootMargin: '0px 0px -15px 0px' }
     );
 
     document.querySelectorAll('[data-reveal-group]').forEach((group) => {
@@ -125,7 +179,7 @@ export function initMotionUI() {
         groupIo.observe(group);
     });
 
-    // 6. Subtle hardware-accelerated 3D tilt on product & portrait cards
+    // 8. Subtle hardware-accelerated 3D tilt on desktop cards
     document.querySelectorAll('[data-tilt-card]').forEach((card) => {
         const maxTilt = 5;
         card.addEventListener('pointermove', (e) => {
