@@ -26,11 +26,11 @@ class PortfolioController extends Controller
         $nodes = SolarNode::query()->orderBy('sort_order')->get();
         $imageMap = [
             'longi-himo7-620w' => '/images/solar/product-panel.jpg',
-            'longi-615w-pv' => '/images/solar/product-panel.jpg',
-            'haier-hs3p-inverter' => '/images/solar/product-inverter.jpg',
+            'longi-615w-pv' => '/images/solar/banner-solar-cells.jpg',
+            'haier-hs3p-inverter' => '/images/solar/product-hs3p-inverter.jpg',
             'haier-real-inverter' => '/images/solar/product-inverter.jpg',
             'haier-vestwoods-l-battery' => '/images/solar/product-bess.jpg',
-            'hithium-ci-bess' => '/images/solar/product-bess.jpg',
+            'hithium-ci-bess' => '/images/solar/banner-bess-park.jpg',
             'bos-vfd-cables-iot' => '/images/solar/product-bos.jpg',
         ];
         $products = Product::query()->orderBy('sort_order')->get()->map(function ($product) use ($imageMap) {

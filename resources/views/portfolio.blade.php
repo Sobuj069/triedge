@@ -256,7 +256,7 @@
 
             {{-- Banner 2: C&I Energy Storage --}}
             <div data-reveal class="group relative h-[320px] overflow-hidden rounded-[22px] border border-slate-200 shadow-sm sm:h-[460px] sm:rounded-[28px]">
-                <img src="{{ asset('images/solar/product-bess.jpg') }}" alt="C&I Battery Energy Storage System" class="h-full w-full object-cover contrast-[1.05] saturate-[1.08] transition duration-700 group-hover:scale-[1.03]">
+                <img src="{{ asset('images/solar/banner-bess-park.jpg') }}" alt="C&I Battery Energy Storage System" class="h-full w-full object-cover contrast-[1.05] saturate-[1.08] transition duration-700 group-hover:scale-[1.03]">
                 <div class="transparent-banner-panel absolute inset-x-4 bottom-4 rounded-2xl p-4 sm:inset-x-auto sm:bottom-8 sm:right-8 sm:max-w-sm sm:p-6">
                     <span class="inline-block rounded-full bg-white/75 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-800 sm:text-[11px]">Haier Energy &amp; HiTHIUM</span>
                     <h2 data-text-animate class="mt-1.5 font-display text-xl font-bold text-slate-950 drop-shadow-[0_1px_10px_rgba(255,255,255,0.95)] sm:text-3xl">C&amp;I Energy Storage</h2>
